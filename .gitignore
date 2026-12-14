@@ -20,6 +20,7 @@ backend/.env
 frontend/.env
 
 # Artefactos generados
+docs/.build/
 backend/chroma_db/
 backend/methodology_integrated_local_development_plans_engl_fv.pdf
 stitch_comunilab_ui_screens.zip
