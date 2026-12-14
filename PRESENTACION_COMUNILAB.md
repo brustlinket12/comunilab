@@ -4,6 +4,17 @@
 **Duración:** 5 minutos exactos: 3 min 45 s de diapositivas + 1 min 15 s de demo.
 **Regla de oro:** si el tiempo aprieta, se recortan los detalles de las diapositivas 3 y 4, nunca la demo.
 
+## ¿Para qué sirve ComuniLab?
+
+En una frase: **para que el levantamiento comunitario se convierta en un plan de intervención útil, revisable y defendible**, en lugar de quedarse en formularios.
+
+- **Capturar** el territorio con cuatro formularios estructurados (desarrollo humano, comunitario, económico y medio ambiente).
+- **Guardar** el expediente completo del proyecto: usuarios, levantamientos e informes.
+- **Interpretar** los datos con tres agentes de IA: diagnóstico, diseño del plan y auditoría.
+- **Fundamentar** cada recomendación con fragmentos reales de una guía metodológica, citando documento, página y sección.
+- **Advertir** lo que no está confirmado en vez de inventarlo.
+- **Entregar** un informe editable y descargable que el equipo técnico puede revisar y ejecutar.
+
 ---
 
 ## 1. Diapositiva 1 · Portada (30 s)
