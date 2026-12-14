@@ -1,8 +1,8 @@
 # Pull requests y commits
 
 **Repositorio:** [brustlinket12/comunilab](https://github.com/brustlinket12/comunilab)  
-**Generado:** 14/12/2026 22:24 UTC  
-**Resumen:** 3 pull requests · 3 fusionados
+**Generado:** 14/12/2026 22:25 UTC  
+**Resumen:** 4 pull requests · 4 fusionados
 
 ## Pull requests
 
@@ -11,6 +11,7 @@
 | [#13](https://github.com/brustlinket12/comunilab/pull/13) | ✅ Fusionado | ci: ejecutar pruebas y build en GitHub Actions | `ci/github-actions` | 14/12/2026 22:22 UTC |
 | [#14](https://github.com/brustlinket12/comunilab/pull/14) | ✅ Fusionado | test: añadir suites automatizadas de backend y frontend | `test/automated-suites` | 14/12/2026 22:21 UTC |
 | [#15](https://github.com/brustlinket12/comunilab/pull/15) | ✅ Fusionado | docs: documentar la arquitectura final y el modelo de datos | `docs/architecture-and-data-model` | 14/12/2026 22:24 UTC |
+| [#16](https://github.com/brustlinket12/comunilab/pull/16) | ✅ Fusionado | docs: publicar changelog y dossier PDF del proyecto | `docs/comunilab-dossier` | 14/12/2026 22:25 UTC |
 
 ## Detalle de los pull requests
 
@@ -103,9 +104,37 @@ Closes #3
 
 ---
 
+### PR #16 · docs: publicar changelog y dossier PDF del proyecto
+
+**Estado:** fusión · **Rama:** `docs/comunilab-dossier` → `main` · **Autor:** @brustlinket12
+
+## Resumen
+
+Publica el changelog de la versión 1.0.0, los catálogos de GitHub y todos los PDF de documentación.
+
+## Cambios
+
+- `CHANGELOG.md` con formato Keep a Changelog y Versionado Semántico.
+- `docs/ISSUES.md` y `docs/PRS_Y_COMMITS.md` generados desde la API de GitHub.
+- PDFs individuales: arquitectura, modelo de datos, pruebas, changelog, issues y PRs/commits.
+- `docs/pdf/ComuniLab-Dossier.pdf` con todas las secciones.
+- Script reproducible `docs/generate_github_docs.py`.
+
+## Cómo revisar
+
+- Ejecutar `python docs/build_pdf.py` y comprobar los PDFs.
+- Verificar que el dossier incluye todas las secciones, salvo el README.
+
+Closes #5
+Closes #8
+
+[Ver pull request](https://github.com/brustlinket12/comunilab/pull/16)
+
+---
+
 ## Historial de commits
 
-**Total en la rama principal:** 10
+**Total en la rama principal:** 11
 
 | Commit | Tipo | Mensaje | Autor | Fecha |
 | --- | --- | --- | --- | --- |
@@ -119,6 +148,7 @@ Closes #3
 | [`bc3aaa1`](https://github.com/brustlinket12/comunilab/commit/bc3aaa1b0ab048de60783a39963b8ec3fcd36009) | `test` | test(frontend): add 22 unit tests with node:test | @brustlinket12 | 14/12/2026 21:13 UTC |
 | [`468566d`](https://github.com/brustlinket12/comunilab/commit/468566d2d7ce4e2fb8e65019b446d3e416a11508) | `ci` | ci: run backend tests, frontend tests and build on GitHub Actions | @brustlinket12 | 14/12/2026 22:18 UTC |
 | [`e422226`](https://github.com/brustlinket12/comunilab/commit/e422226fb7b9ac5b67162e9e92c36cd987543649) | `docs` | docs: document the final architecture, data model and test strategy | @brustlinket12 | 14/12/2026 22:23 UTC |
+| [`452c5ae`](https://github.com/brustlinket12/comunilab/commit/452c5ae832dff8d0d3bc366962bb6bef5e0badf0) | `docs` | docs: publish the 1.0.0 changelog and PDF dossier | @brustlinket12 | 14/12/2026 22:24 UTC |
 
 ### Convención de commits
 

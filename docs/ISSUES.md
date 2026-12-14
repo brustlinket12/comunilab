@@ -1,8 +1,8 @@
 # Issues del repositorio
 
 **Repositorio:** [brustlinket12/comunilab](https://github.com/brustlinket12/comunilab)  
-**Generado:** 14/12/2026 22:24 UTC  
-**Resumen:** 12 issues · 6 abiertas · 6 cerradas
+**Generado:** 14/12/2026 22:25 UTC  
+**Resumen:** 12 issues · 4 abiertas · 8 cerradas
 
 Este catálogo se genera automáticamente desde la API de GitHub con `docs/generate_github_docs.py`. Cada issue enlaza a su conversación y al pull request que la resolvió.
 
@@ -14,10 +14,10 @@ Este catálogo se genera automáticamente desde la API de GitHub con `docs/gener
 | [#2](https://github.com/brustlinket12/comunilab/issues/2) | ✅ Cerrada | test: cubrir la lógica del frontend con node:test | tests | v1.0.0 |
 | [#3](https://github.com/brustlinket12/comunilab/issues/3) | ✅ Cerrada | docs: documentar la arquitectura final y el modelo de datos | documentation | v1.0.0 |
 | [#4](https://github.com/brustlinket12/comunilab/issues/4) | ✅ Cerrada | ci: ejecutar pruebas y build en GitHub Actions | tests, ci | v1.0.0 |
-| [#5](https://github.com/brustlinket12/comunilab/issues/5) | 🟢 Abierta | docs: publicar changelog y dossier PDF del proyecto | documentation | v1.0.0 |
+| [#5](https://github.com/brustlinket12/comunilab/issues/5) | ✅ Cerrada | docs: publicar changelog y dossier PDF del proyecto | documentation | v1.0.0 |
 | [#6](https://github.com/brustlinket12/comunilab/issues/6) | ✅ Cerrada | perf: evitar cargar torch y ChromaDB al importar el RAG | enhancement, tests | v1.0.0 |
 | [#7](https://github.com/brustlinket12/comunilab/issues/7) | ✅ Cerrada | test: verificar el aislamiento de proyectos por usuario | tests, security | v1.0.0 |
-| [#8](https://github.com/brustlinket12/comunilab/issues/8) | 🟢 Abierta | docs: generar PDFs de toda la documentación | documentation | v1.0.0 |
+| [#8](https://github.com/brustlinket12/comunilab/issues/8) | ✅ Cerrada | docs: generar PDFs de toda la documentación | documentation | v1.0.0 |
 | [#9](https://github.com/brustlinket12/comunilab/issues/9) | 🟢 Abierta | feat: ampliar el corpus documental del RAG | enhancement, good first issue | v1.1.0 |
 | [#10](https://github.com/brustlinket12/comunilab/issues/10) | 🟢 Abierta | feat: validar Google OAuth con una cuenta real | enhancement | v1.1.0 |
 | [#11](https://github.com/brustlinket12/comunilab/issues/11) | 🟢 Abierta | test: añadir pruebas de componentes Vue y end-to-end | enhancement, tests | v1.1.0 |
@@ -150,9 +150,9 @@ Tampoco se verificaba que el frontend compilara en un entorno limpio.
 
 ### #5 · docs: publicar changelog y dossier PDF del proyecto
 
-**Estado:** Abierta · **Etiquetas:** `documentation` · **Hito:** v1.0.0
+**Estado:** Cerrada · **Etiquetas:** `documentation` · **Hito:** v1.0.0
 
-**Creada:** 14/12/2026 22:17 UTC · **Cerrada:** —
+**Creada:** 14/12/2026 22:17 UTC · **Cerrada:** 14/12/2026 22:25 UTC
 
 ## Contexto
 
@@ -238,9 +238,9 @@ de otra cuenta.
 
 ### #8 · docs: generar PDFs de toda la documentación
 
-**Estado:** Abierta · **Etiquetas:** `documentation` · **Hito:** v1.0.0
+**Estado:** Cerrada · **Etiquetas:** `documentation` · **Hito:** v1.0.0
 
-**Creada:** 14/12/2026 22:17 UTC · **Cerrada:** —
+**Creada:** 14/12/2026 22:17 UTC · **Cerrada:** 14/12/2026 22:25 UTC
 
 ## Contexto
 
