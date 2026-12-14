@@ -1,0 +1,4 @@
+# Dependencias para regenerar los PDF de documentación (uso local).
+# No son necesarias para ejecutar la aplicación ni la suite de pruebas.
+markdown>=3.7
+weasyprint>=62

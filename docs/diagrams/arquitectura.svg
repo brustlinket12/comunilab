@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="950" viewBox="0 0 1240 950" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-dashed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; rx: 12; }
+      .band { fill: #0f172a; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .white { fill: #ffffff; font-weight: 700; }
+      .body { font-size: 14px; fill: #334155; }
+      .small { font-size: 12px; fill: #475569; }
+      .label { font-size: 12px; fill: #334155; }
+      .accent { fill: #e0f2fe; stroke: #0284c7; }
+      .ai { fill: #f5f3ff; stroke: #7c3aed; }
+      .data { fill: #ecfdf5; stroke: #059669; }
+      .ext { fill: #fff7ed; stroke: #ea580c; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="950" fill="#f8fafc"/>
+  <text x="40" y="48" font-size="27" font-weight="700" fill="#0f172a">Arquitectura final de ComuniLab</text>
+  <text x="40" y="74" font-size="14" fill="#475569">Flujo de una petición de generación de informe, de la captura del territorio a la evidencia documental.</text>
+
+  <!-- Usuario -->
+  <rect class="box" x="120" y="100" width="300" height="54"/>
+  <text x="270" y="133" text-anchor="middle" class="title">Usuario / Navegador</text>
+
+  <!-- Frontend -->
+  <rect class="box accent" x="40" y="190" width="420" height="220"/>
+  <text x="60" y="222" class="title">Frontend · Vue 3 + Vite</text>
+  <text x="60" y="252" class="body">Tailwind CSS · reka-ui · Vue Router</text>
+  <text x="60" y="278" class="body">Clerk SDK: sesión y token JWT</text>
+  <text x="60" y="304" class="body">Vistas: proyectos, creación guiada,</text>
+  <text x="60" y="326" class="body">levantamiento, plan de trabajo</text>
+  <text x="60" y="352" class="body">Cliente API: fetch + Bearer token</text>
+  <text x="60" y="384" class="small">Estado de demo en sessionStorage</text>
+
+  <!-- Clerk -->
+  <rect class="box ext" x="620" y="160" width="240" height="110"/>
+  <text x="640" y="192" class="title">Clerk</text>
+  <text x="640" y="218" class="body">Autenticación de usuarios</text>
+  <text x="640" y="242" class="body">Emite tokens de sesión</text>
+
+  <!-- Groq -->
+  <rect class="box ext" x="920" y="160" width="280" height="110"/>
+  <text x="940" y="192" class="title">GroqCloud</text>
+  <text x="940" y="218" class="body">openai/gpt-oss-20b</text>
+  <text x="940" y="242" class="body">Inferencia de los agentes</text>
+
+  <!-- FastAPI -->
+  <rect class="box" x="40" y="460" width="420" height="250"/>
+  <text x="60" y="492" class="title">Backend · FastAPI</text>
+  <text x="60" y="522" class="body">GET /auth/me · GET/POST /projects</text>
+  <text x="60" y="548" class="body">PUT /projects/{id}/forms/{tipo}</text>
+  <text x="60" y="574" class="body">GET/PUT /projects/{id}/plan</text>
+  <text x="60" y="600" class="body">POST /projects/{id}/generate</text>
+  <text x="60" y="634" class="body">CORS restringido</text>
+  <text x="60" y="658" class="body">Dependencia get_current_user</text>
+  <text x="60" y="682" class="small">Valida propiedad del proyecto en cada consulta</text>
+
+  <!-- PostgreSQL -->
+  <rect class="box data" x="40" y="770" width="360" height="130"/>
+  <text x="60" y="802" class="title">PostgreSQL</text>
+  <text x="60" y="830" class="body">users · projects</text>
+  <text x="60" y="854" class="body">form_responses · reports</text>
+  <text x="60" y="878" class="small">JSONB para levantamientos e informes</text>
+
+  <!-- LangGraph -->
+  <rect class="box ai" x="560" y="350" width="640" height="260"/>
+  <text x="580" y="382" class="title">Orquestación de IA · LangGraph</text>
+  <text x="580" y="404" class="small">Tres agentes en cadena sobre la misma evidencia</text>
+
+  <rect x="585" y="425" width="170" height="78" rx="10" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="670" y="454" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">Diagnosticador</text>
+  <text x="670" y="478" text-anchor="middle" font-size="11" fill="#475569">problema · causas</text>
+  <text x="670" y="494" text-anchor="middle" font-size="11" fill="#475569">necesidades · recursos</text>
+
+  <rect x="795" y="425" width="170" height="78" rx="10" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="880" y="454" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">Diseñador</text>
+  <text x="880" y="478" text-anchor="middle" font-size="11" fill="#475569">objetivos · actividades</text>
+  <text x="880" y="494" text-anchor="middle" font-size="11" fill="#475569">indicadores · riesgos</text>
+
+  <rect x="1005" y="425" width="170" height="78" rx="10" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="1090" y="454" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">Auditor</text>
+  <text x="1090" y="478" text-anchor="middle" font-size="11" fill="#475569">coherencia · supuestos</text>
+  <text x="1090" y="494" text-anchor="middle" font-size="11" fill="#475569">recomendaciones</text>
+
+  <line x1="755" y1="464" x2="793" y2="464" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="965" y1="464" x2="1003" y2="464" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="580" y="545" class="body">Estado compartido: context · evidence · diagnosis · action_plan · audit</text>
+  <text x="580" y="570" class="small">Cada agente recibe la evidencia recuperada y devuelve JSON validado</text>
+  <text x="580" y="594" class="small">Salida normalizada por app/ai/report.py antes de guardarse</text>
+
+  <!-- RAG -->
+  <rect class="box data" x="560" y="700" width="640" height="160"/>
+  <text x="580" y="732" class="title">RAG · evidencia documental</text>
+  <text x="580" y="760" class="body">BGE-M3 (embeddings locales) + ChromaDB (índice persistente)</text>
+  <text x="580" y="786" class="body">Guía metodológica PDF dividida por página y sección</text>
+  <text x="580" y="812" class="body">Consulta construida con las respuestas del levantamiento</text>
+  <text x="580" y="838" class="small">Recupera 6 fragmentos; el informe registra citas y fuentes consultadas</text>
+
+  <!-- Conexiones -->
+  <line x1="270" y1="154" x2="270" y2="188" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="230" x2="618" y2="230" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="500" y="220" class="label">login</text>
+
+  <line x1="250" y1="410" x2="250" y2="458" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="262" y="438" class="label">HTTPS · REST · Bearer</text>
+
+  <path d="M460 520 H520 V300 H740 V272" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-dashed)"/>
+  <text x="528" y="318" class="label">verifica token</text>
+
+  <line x1="460" y1="590" x2="558" y2="590" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="470" y="580" class="label">generate</text>
+
+  <line x1="220" y1="710" x2="220" y2="768" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="232" y="742" class="label">SQLAlchemy</text>
+
+  <line x1="1100" y1="350" x2="1100" y2="272" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1110" y="318" class="label">API</text>
+
+  <line x1="880" y1="610" x2="880" y2="698" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="892" y="660" class="label">retrieve_evidence</text>
+
+  <text x="40" y="935" class="small">Línea continua: petición o dependencia en tiempo de ejecución. Línea discontinua: validación de identidad.</text>
+</svg>

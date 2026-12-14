@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="erd-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .entity { fill: #ffffff; stroke: #0f766e; stroke-width: 1.8; rx: 8; }
+      .head { fill: #0f766e; }
+      .ename { fill: #ffffff; font-size: 16px; font-weight: 700; }
+      .row { font-size: 13px; fill: #1e293b; }
+      .pk { font-weight: 700; fill: #b45309; }
+      .fk { font-weight: 700; fill: #7c3aed; }
+      .uk { font-weight: 700; fill: #0369a1; }
+      .rel { font-size: 15px; font-weight: 700; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="880" fill="#f8fafc"/>
+  <text x="40" y="46" font-size="27" font-weight="700" fill="#0f172a">Modelo de datos de ComuniLab</text>
+  <text x="40" y="70" font-size="14" fill="#475569">Cuatro tablas relacionales; los levantamientos y los informes se guardan como JSONB.</text>
+
+  <!-- users -->
+  <rect class="entity" x="40" y="110" width="300" height="210"/>
+  <rect class="head" x="40" y="110" width="300" height="38" rx="8"/>
+  <text x="190" y="135" text-anchor="middle" class="ename">users</text>
+  <text x="56" y="176" class="row"><tspan class="pk">PK</tspan>  id · SERIAL</text>
+  <text x="56" y="206" class="row"><tspan class="uk">UK</tspan>  clerk_id · VARCHAR</text>
+  <text x="56" y="236" class="row">      name · VARCHAR NULL</text>
+  <text x="56" y="266" class="row"><tspan class="uk">UK</tspan>  email · VARCHAR</text>
+  <text x="56" y="296" class="row">      created_at · TIMESTAMPTZ</text>
+
+  <!-- projects -->
+  <rect class="entity" x="430" y="100" width="360" height="270"/>
+  <rect class="head" x="430" y="100" width="360" height="38" rx="8"/>
+  <text x="610" y="125" text-anchor="middle" class="ename">projects</text>
+  <text x="446" y="166" class="row"><tspan class="pk">PK</tspan>  id · SERIAL</text>
+  <text x="446" y="196" class="row"><tspan class="fk">FK</tspan>  user_id → users.id</text>
+  <text x="446" y="226" class="row">      name · VARCHAR(200)</text>
+  <text x="446" y="256" class="row">      description · VARCHAR NULL</text>
+  <text x="446" y="286" class="row">      type_id · VARCHAR(80) NULL</text>
+  <text x="446" y="316" class="row">      created_at · TIMESTAMPTZ</text>
+
+  <!-- form_responses -->
+  <rect class="entity" x="880" y="80" width="320" height="240"/>
+  <rect class="head" x="880" y="80" width="320" height="38" rx="8"/>
+  <text x="1040" y="105" text-anchor="middle" class="ename">form_responses</text>
+  <text x="896" y="146" class="row"><tspan class="pk">PK</tspan>  id · SERIAL</text>
+  <text x="896" y="176" class="row"><tspan class="fk">FK</tspan>  project_id → projects.id</text>
+  <text x="896" y="206" class="row">      form_type · VARCHAR</text>
+  <text x="896" y="236" class="row">      data · JSONB</text>
+  <text x="896" y="266" class="row">      created_at · TIMESTAMPTZ</text>
+
+  <!-- reports -->
+  <rect class="entity" x="880" y="400" width="320" height="200"/>
+  <rect class="head" x="880" y="400" width="320" height="38" rx="8"/>
+  <text x="1040" y="425" text-anchor="middle" class="ename">reports</text>
+  <text x="896" y="466" class="row"><tspan class="pk">PK</tspan>  id · SERIAL</text>
+  <text x="896" y="496" class="row"><tspan class="fk">FK</tspan>  project_id → projects.id</text>
+  <text x="896" y="526" class="row">      data · JSONB</text>
+  <text x="896" y="556" class="row">      created_at · TIMESTAMPTZ</text>
+
+  <!-- relaciones -->
+  <line x1="340" y1="210" x2="428" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#erd-arrow)"/>
+  <text x="346" y="198" class="rel">1</text>
+  <text x="410" y="198" class="rel">N</text>
+  <text x="352" y="228" font-size="11" fill="#475569">propietario</text>
+
+  <line x1="790" y1="190" x2="878" y2="190" stroke="#334155" stroke-width="2" marker-end="url(#erd-arrow)"/>
+  <text x="796" y="178" class="rel">1</text>
+  <text x="860" y="178" class="rel">N</text>
+  <text x="800" y="208" font-size="11" fill="#475569">levantamientos</text>
+
+  <path d="M790 280 H835 V480 H878" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#erd-arrow)"/>
+  <text x="796" y="268" class="rel">1</text>
+  <text x="860" y="468" class="rel">N</text>
+  <text x="808" y="300" font-size="11" fill="#475569">informes</text>
+
+  <!-- reglas -->
+  <rect x="40" y="640" width="560" height="200" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="60" y="674" font-size="16" font-weight="700" fill="#0f172a">Reglas de integridad</text>
+  <text x="60" y="702" font-size="13" fill="#334155">• users.clerk_id y users.email son UNIQUE NOT NULL.</text>
+  <text x="60" y="726" font-size="13" fill="#334155">• projects.user_id es FK obligatoria hacia users.id.</text>
+  <text x="60" y="750" font-size="13" fill="#334155">• form_responses y reports pertenecen a un proyecto.</text>
+  <text x="60" y="774" font-size="13" fill="#334155">• No hay ON DELETE CASCADE: el endpoint DELETE borra los hijos</text>
+  <text x="72" y="796" font-size="13" fill="#334155">en una transacción antes de eliminar el proyecto.</text>
+  <text x="60" y="820" font-size="13" fill="#334155">• Índices: PK de cada tabla y users.clerk_id.</text>
+
+  <!-- json -->
+  <rect x="640" y="640" width="560" height="200" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="660" y="674" font-size="16" font-weight="700" fill="#0f172a">Contenido de los campos JSONB</text>
+  <text x="660" y="702" font-size="13" fill="#334155">form_responses.data: respuestas por clave de campo, incluyendo</text>
+  <text x="672" y="724" font-size="13" fill="#334155">valores desconocidos y listas de opciones seleccionadas.</text>
+  <text x="660" y="752" font-size="13" fill="#334155">reports.data: diagnosis, diagnosisDetail, generalObjective,</text>
+  <text x="672" y="774" font-size="13" fill="#334155">activities[], indicators[], audit, sources[], warnings[],</text>
+  <text x="672" y="796" font-size="13" fill="#334155">model, version, generatedAt.</text>
+  <text x="660" y="822" font-size="11" fill="#64748b">PK clave primaria · FK clave foránea · UK valor único</text>
+
+  <text x="40" y="868" font-size="11" fill="#64748b">Fuente: backend/app/models.py y backend/app/schemas.py · versión 1.0.0</text>
+</svg>
