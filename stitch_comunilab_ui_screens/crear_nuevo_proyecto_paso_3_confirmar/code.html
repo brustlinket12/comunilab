@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear nuevo proyecto — Paso 3: Confirmar — ComuniLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Barra superior de navegación -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-3">
+      <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="min-h-[40px] inline-flex items-center justify-center px-3 py-1.5 rounded bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">← Volver a proyectos</span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+          <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+          <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+          <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+          <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+          <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+          <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-tight hidden sm:inline">ComuniLab</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl flex-1">
+    <!-- 1. Encabezado -->
+    <section aria-label="Encabezado de creación" class="flex flex-col gap-2">
+      
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+        Crear nuevo proyecto
+      </h1>
+      
+    </section>
+
+    <!-- Indicador de pasos del wizard -->
+    <nav aria-label="Progreso de creación" class="bg-surface border border-outline-variant rounded-lg p-3 sm:p-4">
+      <ol class="grid grid-cols-3 gap-2 sm:gap-4 items-center">
+        <li class="flex justify-center">
+          <a href="../nuevo-proyecto/CrearNuevoProyecto.html" aria-label="Ir al paso 1" class="inline-flex items-center justify-center rounded-full p-1 hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container border border-outline-variant font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums">1</span>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="../nuevo-proyecto-paso-2/CrearNuevoProyectoPaso2.html" aria-label="Ir al paso 2" class="inline-flex items-center justify-center rounded-full p-1 hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container border border-outline-variant font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums">2</span>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <span aria-current="step" aria-label="Paso 3" class="inline-flex items-center justify-center rounded-full p-1">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums">3</span>
+          </span>
+        </li>
+      </ol>
+      <div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mt-3">
+        <div class="h-1 bg-terracotta transition-all duration-state-change" style="width: 100%;"></div>
+      </div>
+    </nav>
+
+    <!-- PASO 3: Confirmación antes de iniciar -->
+    <form id="confirm-project-form" class="flex flex-col gap-gutter-lg flex-1 justify-between" onsubmit="submitNewProject(event)">
+      <section aria-label="Paso 3: Confirmación" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          
+          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+            Revisa los datos antes de continuar
+          </h2>
+          
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1.5">
+            <dt data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant">NOMBRE DEL PROYECTO</dt>
+            <dd id="summary-project-name" data-design-text-token="title-md" class="font-display text-title-md text-on-surface text-balance">
+              Fortalecimiento comunitario en San Miguel
+            </dd>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1.5">
+            <dt data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant">MODALIDAD DE DIAGNÓSTICO</dt>
+            <dd id="summary-type-title" data-design-text-token="title-md" class="font-display text-title-md text-primary text-balance">
+              Desarrollo comunitario
+            </dd>
+            <dd id="summary-type-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Participación, organización y fortalecimiento territorial.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Acciones inferiores del wizard -->
+      <footer class="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+          <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Cancelar</span>
+          </a>
+
+          <a href="../nuevo-proyecto-paso-2/CrearNuevoProyectoPaso2.html" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">← Anterior</span>
+          </a>
+        </div>
+
+        <div class="w-full sm:w-auto">
+          <button id="btn-continuar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Continuar</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    let projectName = 'Fortalecimiento comunitario en San Miguel';
+    let selectedType = 'desarrollo-comunitario';
+
+    try {
+      const savedName = localStorage.getItem('comunilab_wizard_name');
+      const savedType = localStorage.getItem('comunilab_wizard_type');
+      const savedTitle = localStorage.getItem('comunilab_wizard_type_title');
+      const savedSubtitle = localStorage.getItem('comunilab_wizard_type_subtitle');
+      if (savedName) {
+        projectName = savedName;
+        document.getElementById('summary-project-name').textContent = savedName;
+      }
+      if (savedType) selectedType = savedType;
+      if (savedTitle) document.getElementById('summary-type-title').textContent = savedTitle;
+      if (savedSubtitle) document.getElementById('summary-type-subtitle').textContent = savedSubtitle;
+    } catch (_) {}
+
+    function submitNewProject(e) {
+      e.preventDefault();
+      const id = 'proj-' + Date.now();
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      try {
+        const stored = JSON.parse(localStorage.getItem('comunilab_custom_projects') || '[]');
+        stored.push({
+          id: id,
+          name: projectName,
+          location: 'Por definir',
+          interventionType: selectedType,
+          status: 'NUEVO',
+          createdAt: todayIso,
+          createdLabel: 'Hoy',
+          updatedAt: todayIso,
+          updatedLabel: 'Hoy',
+          completedFields: 0
+        });
+        localStorage.setItem('comunilab_custom_projects', JSON.stringify(stored));
+        localStorage.setItem('comunilab_active_project', id);
+      } catch (_) {}
+
+      if (selectedType === 'desarrollo-humano') {
+        window.location.href = '../levantamiento-desarrollo-humano/LevantamientoDesarrolloHumano.html?id=' + encodeURIComponent(id);
+      } else if (selectedType === 'desarrollo-comunitario') {
+        window.location.href = '../levantamiento-desarrollo-comunitario/LevantamientoDesarrolloComunitario.html?id=' + encodeURIComponent(id);
+      } else if (selectedType === 'desarrollo-economico') {
+        window.location.href = '../levantamiento-desarrollo-economico/LevantamientoDesarrolloEconomico.html?id=' + encodeURIComponent(id);
+      } else if (selectedType === 'medio-ambiente') {
+        window.location.href = '../levantamiento-medio-ambiente/LevantamientoMedioAmbiente.html?id=' + encodeURIComponent(id);
+      } else {
+        window.location.href = '../espacio-diseno/EspacioDeDiseno.html?id=' + encodeURIComponent(id) + '&tipo=' + encodeURIComponent(selectedType);
+      }
+    }
+  </script>
+
+
+</body></html>

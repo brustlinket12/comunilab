@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComuniLab — Proyectos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col p-gutter-sm sm:p-gutter-md lg:p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-7xl w-full mx-auto flex flex-col gap-gutter-sm sm:gap-gutter-md flex-1">
+    <!-- Barra superior bento: logotipo ComuniLab, píldoras de estado con conteo y Cerrar sesión -->
+    <header class="bg-surface rounded-lg px-gutter-md sm:px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 order-1">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+          <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+          <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+          <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+          <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+          <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+          <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface tracking-tight">ComuniLab</span>
+      </div>
+
+      <!-- Píldoras de filtro con métricas integradas (en móvil ocupan una fila limpia de 3 columnas) -->
+      <div role="group" aria-label="Filtrar por estado" class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-filter="ALL" onclick="setFilter(&#39;ALL&#39;)" class="filter-btn min-h-[40px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-on-surface bg-on-surface text-surface font-mono text-label-sm cursor-pointer transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">TODOS</span>
+          <span id="metric-total" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">3</span>
+        </button>
+        <button type="button" data-filter="NUEVO" onclick="setFilter(&#39;NUEVO&#39;)" class="filter-btn min-h-[40px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-mono text-label-sm cursor-pointer transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">NUEVOS</span>
+          <span id="metric-new" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-surface-container text-on-surface tabular-nums">1</span>
+        </button>
+        <button type="button" data-filter="CON PLAN" onclick="setFilter(&#39;CON PLAN&#39;)" class="filter-btn min-h-[40px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-mono text-label-sm cursor-pointer transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">CON PLAN</span>
+          <span id="metric-plan" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">2</span>
+        </button>
+      </div>
+
+      <a href="../inicio-sesion/InicioDeSesion.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="order-2 lg:order-3 min-h-[40px] inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-on-surface text-surface hover:opacity-90 transition-opacity duration-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Cerrar sesión</span>
+      </a>
+    </header>
+
+    <!-- Retícula bento principal -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm sm:gap-gutter-md items-stretch flex-1">
+      <!-- Columna izquierda: Ficha editorial del espacio de trabajo -->
+      <aside aria-label="Resumen del archivo" class="lg:col-span-3 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col items-center text-center justify-between gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-primary tracking-wider">ARCHIVO · </span>
+        <div class="flex flex-col items-center gap-3">
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+            Proyectos en marcha
+          </h1>
+          <div class="w-12 h-1 bg-terracotta rounded-full" aria-hidden="true"></div>
+          
+        </div>
+        <div class="w-full pt-3 border-t border-outline-variant flex items-center justify-center gap-2">
+          
+        </div>
+      </aside>
+
+      <!-- Columna central expandida: Barra superior de búsqueda/orden + bloque cálido principal de proyectos -->
+      <section aria-label="Listado principal de proyectos" class="lg:col-span-9 flex flex-col gap-gutter-sm sm:gap-gutter-md">
+        <!-- Franja superior de controles -->
+        <div class="bg-surface rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <svg class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="search-projects" type="search" oninput="renderProjects()" placeholder="Buscar por nombre o ubicación..." aria-label="Buscar proyectos por nombre o ubicación" class="w-full min-h-[40px] rounded-full bg-surface-container-low border border-outline-variant pl-9 pr-3 py-1.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none">
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+            <label class="inline-flex items-center w-full sm:w-auto">
+              <span class="sr-only">Ordenar proyectos</span>
+              <select id="sort-projects" onchange="renderProjects()" class="w-full sm:w-auto min-h-[40px] rounded-full bg-surface-container-low border border-outline-variant px-3.5 py-1.5 font-mono text-label-sm text-on-surface focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none cursor-pointer">
+                <option value="created-desc">Recientes</option>
+                <option value="updated-desc">Última modificación</option>
+                <option value="alpha-asc">Alfabético (A–Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Estado vacío discreto cuando la búsqueda/filtro no arroja resultados -->
+        <div id="empty-filter-state" class="hidden bg-surface rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <p data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Sin coincidencias en el archivo</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Prueba con otro término de búsqueda o cambia el filtro de estado.</p>
+          </div>
+          <button type="button" onclick="resetFilters()" class="min-h-[40px] px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container font-mono text-label-sm cursor-pointer self-start sm:self-auto">
+            <span data-design-text-token="label-sm">RESTABLECER</span>
+          </button>
+        </div>
+
+        <!-- Bloque cálido central expandido -->
+        <div class="bg-warm-canvas rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md flex-1">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface tracking-wider">EXPEDIENTES ACTIVOS</span>
+            
+          </div>
+
+          <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+            <!-- Bloque de creación siempre antes del 01 -->
+            <button id="new-project-trigger" type="button" onclick="window.location.href=&#39;../nuevo-proyecto/CrearNuevoProyecto.html&#39;" class="bg-surface/60 border border-dashed border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface hover:border-terracotta transition-colors duration-state-change flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left cursor-pointer text-on-surface-variant hover:text-on-surface h-full">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-primary">+ Nuevo proyecto</span>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Iniciar una nueva intervención</span>
+              </div>
+              <span class="min-h-[36px] px-4 py-1.5 rounded-full bg-primary text-on-primary font-body text-label-lg inline-flex items-center justify-center w-full sm:w-auto shrink-0">Crear</span>
+            </button>
+          <a href="../espacio-diseno/EspacioDeDiseno.html?id=residuos-rio-claro" class="project-card border-t-2 border-t-on-surface bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm h-full"><div class="flex flex-col gap-gutter-sm"><div class="flex items-start justify-between gap-3"><span role="status" class="inline-flex items-center px-2 py-0.5 rounded border border-outline-variant bg-neutral-badge text-on-neutral-badge"><span data-design-text-token="label-sm" class="font-mono text-label-sm">NUEVO</span></span></div><h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Gestión de residuos y puntos verdes</h2><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sector Río Claro · Levantamiento: 2 / 4 campos</p></div><div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">Creado 02 Dic · Mod. 09 Dic</span><div class="flex items-center gap-2"><button type="button" class="btn-dup px-2 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-label-sm cursor-pointer">Duplicar</button><button type="button" class="btn-del px-2 py-1 rounded text-on-error-container hover:bg-error-container font-mono text-label-sm cursor-pointer">Eliminar</button></div></div></a><a href="../espacio-diseno/EspacioDeDiseno.html?id=tutorias-esperanza" class="project-card  bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm h-full"><div class="flex flex-col gap-gutter-sm"><div class="flex items-start justify-between gap-3"><span role="status" class="inline-flex items-center px-2 py-0.5 rounded border border-outline-variant bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-mono text-label-sm">CON PLAN</span></span></div><h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Tutorías escolares y refuerzo lector</h2><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Centro Comunal La Esperanza · Plan estructurado y auditado</p></div><div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">Creado 28 Oct · Mod. 08 Dic</span><div class="flex items-center gap-2"><button type="button" class="btn-dup px-2 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-label-sm cursor-pointer">Duplicar</button><button type="button" class="btn-del px-2 py-1 rounded text-on-error-container hover:bg-error-container font-mono text-label-sm cursor-pointer">Eliminar</button></div></div></a><a href="../espacio-diseno/EspacioDeDiseno.html?id=agua-norte" class="project-card  bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm h-full"><div class="flex flex-col gap-gutter-sm"><div class="flex items-start justify-between gap-3"><span role="status" class="inline-flex items-center px-2 py-0.5 rounded border border-outline-variant bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-mono text-label-sm">CON PLAN</span></span></div><h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Red de agua segura y filtros comunitarios</h2><p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Vereda El Salitre · Plan estructurado y auditado</p></div><div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5"><span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">Creado 12 Oct · Mod. 04 Dic</span><div class="flex items-center gap-2"><button type="button" class="btn-dup px-2 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-label-sm cursor-pointer">Duplicar</button><button type="button" class="btn-del px-2 py-1 rounded text-on-error-container hover:bg-error-container font-mono text-label-sm cursor-pointer">Eliminar</button></div></div></a></div>
+        </div>
+      </section>
+
+      <!-- Columna derecha: Módulos bento de pulso, acceso rápido en terracota y última auditoría -->
+      
+    </main>
+
+    <!-- Formulario corto para crear proyecto (conservado intacto) -->
+    <section id="new-project-form" aria-label="Crear nuevo proyecto" class="hidden bg-surface border border-outline-variant rounded-lg p-gutter-lg max-w-lg w-full mx-auto">
+      <form class="flex flex-col gap-gutter-md" onsubmit="createProject(event)">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Nuevo proyecto</h2>
+          <button type="button" onclick="toggleCreateForm(false)" class="text-on-surface-variant hover:text-on-surface px-2 py-1 rounded cursor-pointer" aria-label="Cerrar formulario">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm">CERRAR</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Nombre del proyecto</span>
+          <input id="new-proj-name" type="text" placeholder="Recuperación de parque infantil y luminarias" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Ubicación</span>
+          <input id="new-proj-loc" type="text" placeholder="Barrio El Mirador - Sector Sur" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none">
+        </label>
+
+        <div id="create-error" role="alert" class="hidden text-body-sm text-on-error-container"></div>
+
+        <div class="flex justify-end pt-1">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Crear proyecto</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Modal de confirmación previa para eliminar proyecto -->
+  <div id="delete-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="hidden fixed inset-0 z-50 bg-on-surface/40 px-gutter-md flex items-center justify-center">
+    <div class="bg-surface border border-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1 pb-2 border-b border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-error-container">CONFIRMACIÓN</span>
+        <h2 id="delete-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Eliminar expediente</h2>
+      </div>
+      <p id="delete-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        ¿Deseas eliminar este proyecto del archivo? Esta acción no se puede deshacer.
+      </p>
+      <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-1">
+        <button type="button" onclick="closeDeleteModal()" class="min-h-[44px] px-4 py-2 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low font-body text-label-lg cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" onclick="confirmDelete()" class="min-h-[44px] px-4 py-2 rounded bg-error text-on-error hover:opacity-90 font-body text-label-lg cursor-pointer">
+          Eliminar proyecto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_PROJECTS = [
+      {
+        id: 'agua-norte',
+        name: 'Red de agua segura y filtros comunitarios',
+        location: 'Vereda El Salitre',
+        status: 'CON PLAN',
+        createdAt: '2026-10-12',
+        createdLabel: '12 Oct',
+        updatedAt: '2026-12-04',
+        updatedLabel: '04 Dic',
+        completedFields: 4
+      },
+      {
+        id: 'tutorias-esperanza',
+        name: 'Tutorías escolares y refuerzo lector',
+        location: 'Centro Comunal La Esperanza',
+        status: 'CON PLAN',
+        createdAt: '2026-10-28',
+        createdLabel: '28 Oct',
+        updatedAt: '2026-12-08',
+        updatedLabel: '08 Dic',
+        completedFields: 4
+      },
+      {
+        id: 'residuos-rio-claro',
+        name: 'Gestión de residuos y puntos verdes',
+        location: 'Sector Río Claro',
+        status: 'NUEVO',
+        createdAt: '2026-12-02',
+        createdLabel: '02 Dic',
+        updatedAt: '2026-12-09',
+        updatedLabel: '09 Dic',
+        completedFields: 2
+      }
+    ];
+
+    let activeFilter = 'ALL';
+    let pendingDeleteId = null;
+
+    function getProjects() {
+      let custom = [];
+      let deleted = [];
+      try {
+        custom = JSON.parse(localStorage.getItem('comunilab_custom_projects') || '[]');
+        deleted = JSON.parse(localStorage.getItem('comunilab_deleted_projects') || '[]');
+      } catch (_) {}
+
+      const merged = BASE_PROJECTS.concat(custom).filter(function(p) {
+        return deleted.indexOf(p.id) === -1;
+      });
+      return merged.map(function(p) {
+        let fields = typeof p.completedFields === 'number' ? p.completedFields : 0;
+        try {
+          const savedForm = JSON.parse(localStorage.getItem('comunilab_levantamiento_' + p.id) || 'null');
+          if (savedForm) {
+            fields = [
+              (savedForm.problema || '').trim().length > 10,
+              (savedForm.evidencia || '').trim().length > 5,
+              Number(savedForm.presupuesto) > 0 && Number(savedForm.voluntarios) > 0,
+              (savedForm.restricciones || '').trim().length > 5
+            ].filter(Boolean).length;
+          }
+        } catch (_) {}
+        return Object.assign({}, p, {
+          location: p.location || 'Sin ubicación',
+          createdAt: p.createdAt || '2026-12-09',
+          createdLabel: p.createdLabel || '09 Dic',
+          updatedAt: p.updatedAt || p.createdAt || '2026-12-09',
+          updatedLabel: p.updatedLabel || p.createdLabel || '09 Dic',
+          completedFields: fields
+        });
+      });
+    }
+
+    function updateMetrics(allProjects) {
+      const total = allProjects.length;
+      const newCount = allProjects.filter(function(p) { return p.status === 'NUEVO'; }).length;
+      const planCount = allProjects.filter(function(p) { return p.status === 'CON PLAN'; }).length;
+      document.getElementById('metric-total').textContent = total;
+      document.getElementById('metric-new').textContent = newCount;
+      document.getElementById('metric-plan').textContent = planCount;
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(function(btn) {
+        const isActive = btn.getAttribute('data-filter') === filter;
+        btn.className = isActive
+          ? 'filter-btn min-h-[40px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-on-surface bg-on-surface text-surface font-mono text-label-sm cursor-pointer transition-colors duration-state-change'
+          : 'filter-btn min-h-[40px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low font-mono text-label-sm cursor-pointer transition-colors duration-state-change';
+      });
+      renderProjects();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-projects').value = '';
+      setFilter('ALL');
+    }
+
+    function renderProjects() {
+      const allProjects = getProjects();
+      updateMetrics(allProjects);
+
+      const query = (document.getElementById('search-projects').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('sort-projects').value;
+
+      let filtered = allProjects.filter(function(p) {
+        const matchesFilter = activeFilter === 'ALL' || p.status === activeFilter;
+        const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.location.toLowerCase().includes(query);
+        return matchesFilter && matchesQuery;
+      });
+
+      filtered.sort(function(a, b) {
+        if (sortBy === 'alpha-asc') return a.name.localeCompare(b.name, 'es');
+        if (sortBy === 'updated-desc') return b.updatedAt.localeCompare(a.updatedAt);
+        return b.createdAt.localeCompare(a.createdAt);
+      });
+
+      const grid = document.getElementById('projects-grid');
+      const trigger = document.getElementById('new-project-trigger');
+      const emptyState = document.getElementById('empty-filter-state');
+
+      grid.querySelectorAll('.project-card').forEach(function(el) { el.remove(); });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach(function(p, idx) {
+        const indexStr = String(idx + 1).padStart(2, '0');
+        const isPlan = p.status === 'CON PLAN';
+        const isLead = idx === 0;
+        const spanClass = isLead
+          ? 'border-t-2 border-t-on-surface'
+          : '';
+        const titleToken = isLead ? 'headline-lg' : 'headline-md';
+        const titleClass = isLead ? 'font-headline text-headline-lg text-on-surface text-balance' : 'font-headline text-headline-md text-on-surface text-balance';
+        const badgeClass = isPlan
+          ? 'bg-success-container text-on-success-container'
+          : 'bg-neutral-badge text-on-neutral-badge';
+        const subline = isPlan
+          ? p.location + ' · Plan estructurado y auditado'
+          : p.location + ' · Levantamiento: ' + p.completedFields + ' / 4 campos';
+
+        const card = document.createElement('a');
+        card.href = '../espacio-diseno/EspacioDeDiseno.html?id=' + encodeURIComponent(p.id);
+        card.onclick = function() { selectProject(p.id); };
+        card.className = 'project-card ' + spanClass + ' bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm h-full';
+        card.innerHTML =
+          '<div class="flex flex-col gap-gutter-sm">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums"></span>' +
+              '<span role="status" class="inline-flex items-center px-2 py-0.5 rounded border border-outline-variant ' + badgeClass + '">' +
+                '<span data-design-text-token="label-sm" class="font-mono text-label-sm"></span>' +
+              '</span>' +
+            '</div>' +
+            '<h2 data-design-text-token="' + titleToken + '" class="' + titleClass + '"></h2>' +
+            '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant"></p>' +
+          '</div>' +
+          '<div class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">' +
+            '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums"></span>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" class="btn-dup px-2 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-mono text-label-sm cursor-pointer">Duplicar</button>' +
+              '<button type="button" class="btn-del px-2 py-1 rounded text-on-error-container hover:bg-error-container font-mono text-label-sm cursor-pointer">Eliminar</button>' +
+            '</div>' +
+          '</div>';
+
+        card.querySelector('span.text-mono-md').textContent = indexStr;
+        card.querySelector('[role="status"] span').textContent = p.status;
+        card.querySelector('h2').textContent = p.name;
+        card.querySelector('p').textContent = subline;
+        card.querySelector('.border-t span').textContent = 'Creado ' + p.createdLabel + ' · Mod. ' + p.updatedLabel;
+        card.querySelector('.btn-dup').onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          duplicateProject(p.id);
+        };
+        card.querySelector('.btn-del').onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          requestDelete(p.id);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleCreateForm(show) {
+      const form = document.getElementById('new-project-form');
+      if (show) {
+        form.classList.remove('hidden');
+        document.getElementById('new-proj-name').focus();
+      } else {
+        form.classList.add('hidden');
+      }
+    }
+
+    function selectProject(id) {
+      try {
+        localStorage.setItem('comunilab_active_project', id);
+      } catch (_) {}
+    }
+
+    function createProject(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('new-proj-name');
+      const locInput = document.getElementById('new-proj-loc');
+      const err = document.getElementById('create-error');
+      const name = nameInput.value.trim();
+      const loc = locInput.value.trim();
+
+      if (!name || !loc) {
+        err.textContent = 'Completa el nombre del proyecto y la ubicación.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      const id = 'proj-' + Date.now();
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      try {
+        const stored = JSON.parse(localStorage.getItem('comunilab_custom_projects') || '[]');
+        stored.push({
+          id: id,
+          name: name,
+          location: loc,
+          status: 'NUEVO',
+          createdAt: todayIso,
+          createdLabel: 'Hoy',
+          updatedAt: todayIso,
+          updatedLabel: 'Hoy',
+          completedFields: 0
+        });
+        localStorage.setItem('comunilab_custom_projects', JSON.stringify(stored));
+        localStorage.setItem('comunilab_active_project', id);
+      } catch (_) {}
+
+      nameInput.value = '';
+      locInput.value = '';
+      toggleCreateForm(false);
+      renderProjects();
+    }
+
+    function duplicateProject(id) {
+      const source = getProjects().find(function(p) { return p.id === id; });
+      if (!source) return;
+      const newId = 'proj-' + Date.now();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      try {
+        const stored = JSON.parse(localStorage.getItem('comunilab_custom_projects') || '[]');
+        stored.push({
+          id: newId,
+          name: source.name + ' (Copia)',
+          location: source.location,
+          status: source.status,
+          createdAt: todayIso,
+          createdLabel: 'Hoy',
+          updatedAt: todayIso,
+          updatedLabel: 'Hoy',
+          completedFields: source.completedFields
+        });
+        localStorage.setItem('comunilab_custom_projects', JSON.stringify(stored));
+      } catch (_) {}
+      renderProjects();
+    }
+
+    function requestDelete(id) {
+      const proj = getProjects().find(function(p) { return p.id === id; });
+      pendingDeleteId = id;
+      document.getElementById('delete-modal-desc').textContent = proj
+        ? '¿Deseas eliminar "' + proj.name + '" del archivo? Esta acción no se puede deshacer.'
+        : '¿Deseas eliminar este proyecto del archivo? Esta acción no se puede deshacer.';
+      document.getElementById('delete-confirm-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-confirm-modal').classList.add('hidden');
+    }
+
+    function confirmDelete() {
+      if (!pendingDeleteId) return;
+      const idToRemove = pendingDeleteId;
+      try {
+        const custom = JSON.parse(localStorage.getItem('comunilab_custom_projects') || '[]')
+          .filter(function(p) { return p.id !== idToRemove; });
+        localStorage.setItem('comunilab_custom_projects', JSON.stringify(custom));
+        const deleted = JSON.parse(localStorage.getItem('comunilab_deleted_projects') || '[]');
+        if (deleted.indexOf(idToRemove) === -1) deleted.push(idToRemove);
+        localStorage.setItem('comunilab_deleted_projects', JSON.stringify(deleted));
+      } catch (_) {}
+      closeDeleteModal();
+      renderProjects();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderProjects);
+  </script>
+
+
+</body></html>

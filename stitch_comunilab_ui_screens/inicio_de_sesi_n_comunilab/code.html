@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComuniLab — Acceso</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] md:px-gutter-lg md:py-gutter-lg lg:px-gutter-xl lg:py-gutter-xl flex items-stretch lg:items-center justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Lámina editorial responsiva: vertical superpuesta en móvil/tablet, composición extendida en escritorio -->
+    <div class="w-full md:max-w-3xl lg:max-w-6xl min-h-[1024px] md:min-h-0 lg:min-h-[680px] grid grid-cols-1 lg:grid-cols-12 bg-surface md:border md:border-outline-variant md:rounded-lg overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Bloque editorial oscuro: marca, manifiesto territorial e ilustración arquitectónica -->
+      <header class="lg:col-span-7 bg-surface-container text-on-surface border-b lg:border-b-0 lg:border-r border-outline-variant pt-gutter-lg sm:pt-gutter-xl px-gutter-md sm:px-gutter-lg lg:px-gutter-xl pb-0 flex flex-col justify-between gap-gutter-md sm:gap-gutter-lg">
+        <!-- Cabecera superior con marca y referencia de archivo -->
+        <div class="flex flex-col items-center lg:items-start gap-gutter-md sm:gap-gutter-lg">
+          <div class="w-full flex items-center justify-center lg:justify-between gap-3">
+            <div class="flex items-center gap-3 sm:gap-3.5">
+              <svg class="w-11 h-11 sm:w-12 sm:h-12 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+                <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+                <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+                <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+                <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+                <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+                <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+              </svg>
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface tracking-tight">ComuniLab</span>
+            </div>
+            
+          </div>
+
+          <!-- Frase de bienvenida y breve explicación de qué es ComuniLab -->
+          <div class="flex flex-col items-center lg:items-start text-center lg:text-left gap-2.5 max-w-md lg:max-w-lg">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+              Empieza por entender el territorio
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Somos una plataforma para equipos comunitarios que transforma diagnósticos en campo en planes de intervención claros, viables y auditables con evidencia.
+            </p>
+          </div>
+
+          <!-- Tres pilares metodológicos visibles en escritorio -->
+          
+        </div>
+
+        <!-- Ilustración arquitectónica y de campo responsiva -->
+        <div class="w-3/4 sm:w-full max-w-xs sm:max-w-md lg:max-w-none mx-auto pt-1 sm:pt-2" aria-hidden="true">
+          <svg class="w-full h-auto block" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Retícula técnica de cuaderno de campo -->
+            <path d="M16 32H544M16 96H544M16 160H544M16 224H544" stroke="#3D3A34" stroke-width="0.75" stroke-dasharray="3 3"></path>
+            <path d="M64 16V292M160 16V292M256 16V292M352 16V292M448 16V292" stroke="#3D3A34" stroke-width="0.75" stroke-dasharray="3 3"></path>
+
+            <!-- Relieve territorial / plataformas urbanas -->
+            <path d="M8 300V228L78 188L154 218L236 164L322 200L414 156L496 196L552 178V300H8Z" fill="#27272A"></path>
+
+            <!-- Edificio izquierdo con techo a dos aguas -->
+            <rect x="26" y="128" width="84" height="172" fill="#EDE7DC"></rect>
+            <path d="M16 128L68 82L120 128H16Z" fill="#FBBF24"></path>
+            <rect x="40" y="148" width="18" height="24" fill="#18181B"></rect>
+            <rect x="76" y="148" width="18" height="24" fill="#18181B"></rect>
+            <rect x="40" y="190" width="18" height="24" fill="#18181B"></rect>
+            <rect x="76" y="190" width="18" height="24" fill="#FBBF24"></rect>
+            <rect x="40" y="232" width="18" height="24" fill="#18181B"></rect>
+            <rect x="76" y="232" width="18" height="24" fill="#18181B"></rect>
+
+            <!-- Estructura central alta (salón comunal / laboratorio) -->
+            <rect x="132" y="54" width="122" height="246" fill="#FAF8F5"></rect>
+            <rect x="132" y="54" width="122" height="16" fill="#C18A42"></rect>
+            <rect x="148" y="90" width="22" height="32" fill="#18181B"></rect>
+            <rect x="182" y="90" width="22" height="32" fill="#18181B"></rect>
+            <rect x="216" y="90" width="22" height="32" fill="#FBBF24"></rect>
+            <rect x="148" y="142" width="22" height="32" fill="#18181B"></rect>
+            <rect x="182" y="142" width="22" height="32" fill="#FBBF24"></rect>
+            <rect x="216" y="142" width="22" height="32" fill="#18181B"></rect>
+            <rect x="148" y="194" width="90" height="10" fill="#D6D0C4"></rect>
+            <rect x="178" y="226" width="30" height="74" fill="#18181B"></rect>
+
+            <!-- Módulo comunitario medio -->
+            <rect x="272" y="102" width="88" height="198" fill="#D6D0C4"></rect>
+            <rect x="286" y="122" width="24" height="20" fill="#18181B"></rect>
+            <rect x="322" y="122" width="24" height="20" fill="#18181B"></rect>
+            <rect x="286" y="160" width="60" height="16" fill="#747A55"></rect>
+            <rect x="286" y="194" width="24" height="22" fill="#18181B"></rect>
+            <rect x="322" y="194" width="24" height="22" fill="#18181B"></rect>
+            <rect x="286" y="234" width="60" height="14" fill="#18181B"></rect>
+
+            <!-- Edificación intermedia derecha -->
+            <rect x="376" y="136" width="70" height="164" fill="#EDE7DC"></rect>
+            <rect x="388" y="156" width="46" height="12" fill="#FBBF24"></rect>
+            <rect x="388" y="186" width="18" height="26" fill="#18181B"></rect>
+            <rect x="416" y="186" width="18" height="26" fill="#18181B"></rect>
+            <rect x="388" y="228" width="46" height="12" fill="#D6D0C4"></rect>
+
+            <!-- Estación de campo derecha -->
+            <rect x="462" y="76" width="80" height="224" fill="#FAF8F5"></rect>
+            <rect x="462" y="76" width="80" height="14" fill="#747A55"></rect>
+            <rect x="476" y="110" width="20" height="24" fill="#18181B"></rect>
+            <rect x="508" y="110" width="20" height="24" fill="#FBBF24"></rect>
+            <rect x="476" y="152" width="20" height="24" fill="#18181B"></rect>
+            <rect x="508" y="152" width="20" height="24" fill="#18181B"></rect>
+            <rect x="476" y="196" width="52" height="10" fill="#D6D0C4"></rect>
+            <rect x="488" y="228" width="28" height="72" fill="#18181B"></rect>
+
+            <!-- Trazos de medición y registro territorial -->
+            <path d="M112 44H126M119 37V51" stroke="#FBBF24" stroke-width="1.5"></path>
+            <path d="M342 36H356M349 29V43" stroke="#C18A42" stroke-width="1.5"></path>
+            <path d="M438 46H452M445 39V53" stroke="#FBBF24" stroke-width="1.5"></path>
+            <circle cx="193" cy="24" r="4" fill="#FBBF24"></circle>
+            <path d="M193 28V54" stroke="#FBBF24" stroke-width="1.25" stroke-dasharray="2 2"></path>
+            <circle cx="502" cy="40" r="4" fill="#C18A42"></circle>
+            <path d="M502 44V76" stroke="#C18A42" stroke-width="1.25" stroke-dasharray="2 2"></path>
+            <path d="M16 280H544" stroke="#FBBF24" stroke-width="1.75"></path>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Hoja de acceso superpuesta: arriba en móvil, lateral izquierda en escritorio -->
+      <section aria-label="Formulario de acceso" class="lg:col-span-5 relative z-10 -mt-6 lg:mt-0 lg:-ml-6 bg-surface rounded-t-3xl lg:rounded-t-none lg:rounded-l-3xl px-gutter-md sm:px-gutter-xl pt-gutter-lg sm:pt-gutter-xl pb-gutter-lg sm:pb-gutter-xl flex flex-col justify-center gap-gutter-md sm:gap-gutter-lg">
+        <div class="w-full max-w-sm sm:max-w-md lg:max-w-sm mx-auto flex flex-col gap-gutter-md sm:gap-gutter-lg">
+          <div class="flex flex-col items-center lg:items-start text-center lg:text-left gap-1.5">
+            <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+              Iniciar sesión
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Diseña y audita intervenciones comunitarias con evidencia
+            </p>
+          </div>
+
+          <form id="login-form" class="flex flex-col gap-gutter-md" novalidate onsubmit="handleLogin(event)">
+            <!-- Correo electrónico -->
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant tracking-wider">Correo electrónico</span>
+              <input id="login-email" type="email" placeholder="coordinador@organizacion.org" inputmode="email" autocomplete="email" class="w-full min-h-[48px] rounded-lg bg-surface-container-low border border-outline-variant px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- Contraseña con alternancia de visibilidad -->
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant tracking-wider">Contraseña</span>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" class="w-full min-h-[48px] rounded-lg bg-surface-container-low border border-outline-variant pl-4 pr-11 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+                <button type="button" onclick="togglePassword()" aria-label="Mostrar u ocultar contraseña" class="absolute right-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta cursor-pointer">
+                  <svg id="eye-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </label>
+
+            <!-- Mensaje de error / validación -->
+            <div id="login-feedback" role="alert" aria-live="polite" class="hidden rounded-lg bg-error-container border border-outline-variant px-3 py-2 text-body-sm text-on-error-container"></div>
+
+            <!-- Acciones centradas estilo cápsula -->
+            <div class="flex flex-col items-center gap-3 pt-2">
+              <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[48px] inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer">
+                <span id="login-submit-text" data-design-text-token="label-lg" class="font-body text-label-lg">Iniciar sesión</span>
+              </button>
+
+              
+
+              <div class="w-full flex items-center gap-3 py-1" aria-hidden="true">
+                <div class="flex-1 h-px bg-outline-variant"></div>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant">o</span>
+                <div class="flex-1 h-px bg-outline-variant"></div>
+              </div>
+
+              <button type="button" onclick="handleGoogleLogin()" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 px-6 py-2 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97Z"></path>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+                </svg>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Continuar con Google</span>
+              </button>
+            </div>
+          </form>
+
+          
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const feedback = document.getElementById('login-feedback');
+      const btnText = document.getElementById('login-submit-text');
+
+      if (!email || !email.includes('@')) {
+        feedback.textContent = 'Ingresa un correo electrónico válido para continuar.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      if (!password || password.length < 6) {
+        feedback.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      feedback.classList.add('hidden');
+      btnText.textContent = 'Verificando credenciales...';
+      try {
+        localStorage.setItem('comunilab_session', JSON.stringify({ user: email, mode: 'auth' }));
+      } catch (_) {}
+      setTimeout(function() {
+        window.location.href = '../mis-proyectos/MisProyectos.html';
+      }, 300);
+    }
+
+    function enterDemoMode() {
+      try {
+        localStorage.setItem('comunilab_session', JSON.stringify({ user: 'Modo demostración', mode: 'demo' }));
+      } catch (_) {}
+      window.location.href = '../mis-proyectos/MisProyectos.html';
+    }
+
+    function handleGoogleLogin() {
+      try {
+        localStorage.setItem('comunilab_session', JSON.stringify({ user: 'Cuenta Google', mode: 'google' }));
+      } catch (_) {}
+      window.location.href = '../mis-proyectos/MisProyectos.html';
+    }
+  </script>
+
+
+</body></html>

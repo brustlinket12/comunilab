@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levantamiento de Información — Desarrollo Comunitario y Territorial — ComuniLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Barra superior de navegación -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-3">
+      <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="min-h-[40px] inline-flex items-center justify-center px-3 py-1.5 rounded bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">← Volver a proyectos</span>
+      </a>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="save-status-pill" data-design-text-token="body-sm" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface-variant">
+          Borrador
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+            <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+            <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-tight hidden sm:inline">ComuniLab</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full min-w-0 mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg flex-1">
+    <!-- Datos del proyecto heredados del Wizard (no se vuelven a pedir) -->
+    <section aria-label="Proyecto activo" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm uppercase">
+            Desarrollo Comunitario y Territorial
+          </span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">
+            Levantamiento de información
+          </span>
+        </div>
+        <h1 id="project-title-display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+          Fortalecimiento comunitario en San Miguel
+        </h1>
+      </div>
+
+      <button type="button" onclick="saveProgress(true)" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change shrink-0 cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar avance</span>
+      </button>
+    </section>
+
+    <!-- Indicador de progreso y navegación rápida entre secciones -->
+    
+
+    <!-- Formulario continuo de 5 secciones -->
+    <form id="intake-form" oninput="updateProgress()" onchange="updateProgress()" class="flex flex-col gap-gutter-lg" novalidate onsubmit="submitIntake(event)">
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 1: Caracterización territorial                    -->
+      <!-- ========================================================= -->
+      <section id="sec-1" data-section="1" aria-label="Sección 1: Caracterización territorial" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Caracterización territorial
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="terr-location" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Ubicación territorial (municipio, cantón, barrio o sector)
+          </label>
+          <input id="terr-location" name="location" type="text" placeholder="Ej. Cantón San Miguel, Sector El Mirador" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="terr-population" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+                Cantidad estimada de habitantes
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="terr-pop-unknown" onchange="toggleUnknown(&#39;terr-population&#39;, this.checked)" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-terracotta">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Desconocido</span>
+              </label>
+            </div>
+            <input id="terr-population" name="population_total" type="number" min="0" placeholder="Ej. 3200" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="terr-housing" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+                Cantidad aproximada de viviendas
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="terr-housing-unknown" onchange="toggleUnknown(&#39;terr-housing&#39;, this.checked)" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-terracotta">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Desconocido</span>
+              </label>
+            </div>
+            <input id="terr-housing" name="housing_count" type="number" min="0" placeholder="Ej. 740" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="terr-characteristics" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Características principales de la comunidad (entorno, acceso, riesgos o dinámica territorial)
+          </label>
+          <textarea id="terr-characteristics" name="community_characteristics" rows="2" placeholder="Ej. Asentamiento periurbano en ladera, con crecimiento reciente y acceso por calle de tierra." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 2: Organización y participación                   -->
+      <!-- ========================================================= -->
+      <section id="sec-2" data-section="2" aria-label="Sección 2: Organización y participación" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Organización y participación
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Asociaciones, juntas comunales y comités presentes (selección múltiple)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="community_orgs" value="junta_comunal" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Junta comunal o patronato</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="community_orgs" value="comites_agua_infra" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Comités de agua, caminos o riesgo</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="community_orgs" value="asociaciones_vecinales" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Asociaciones juveniles, mujeres o deportivas</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="community_orgs" value="sin_organizacion" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sin organizaciones activas / desconocido</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="org-leadership" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Liderazgo local
+            </label>
+            <select id="org-leadership" name="local_leadership" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="consolidado">Liderazgo activo y reconocido por la comunidad</option>
+              <option value="fragmentado">Liderazgos dispersos o con poca coordinación</option>
+              <option value="debil">Escaso liderazgo o baja renovación</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="org-participation" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Nivel de participación ciudadana
+            </label>
+            <select id="org-participation" name="citizen_participation" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="alta">Alta participación en asambleas y faenas</option>
+              <option value="media">Participación moderada ante temas puntuales</option>
+              <option value="baja">Baja participación o apatía vecinal</option>
+              <option value="desconocido">No disponible</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 3: Infraestructura y vivienda                     -->
+      <!-- ========================================================= -->
+      <section id="sec-3" data-section="3" aria-label="Sección 3: Infraestructura y vivienda" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Infraestructura y vivienda
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="infra-roads" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Estado de calles y caminos
+            </label>
+            <select id="infra-roads" name="roads_condition" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="bueno">Transitables todo el año / pavimentadas</option>
+              <option value="regular">Deterioro parcial o baches frecuentes</option>
+              <option value="malo">Sin pavimentar / intransitables en lluvia</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="infra-housing" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Condiciones habitacionales predominantes
+            </label>
+            <select id="infra-housing" name="housing_conditions" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="adecuada">Vivienda consolidada con materiales durables</option>
+              <option value="mixta">Mixta (déficit de pisos, techos o hacinamiento)</option>
+              <option value="precaria">Vivienda precaria o en zona de riesgo</option>
+              <option value="desconocido">No disponible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="infra-public-spaces" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Espacios públicos (parques, canchas, plazas)
+            </label>
+            <input id="infra-public-spaces" name="public_spaces" type="text" placeholder="Ej. Una cancha sin iluminación y sin áreas verdes" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="infra-community" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Infraestructura comunitaria (casa comunal, salones)
+            </label>
+            <input id="infra-community" name="community_infrastructure" type="text" placeholder="Ej. Casa comunal en uso, requiere techo nuevo" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 4: Servicios básicos                              -->
+      <!-- ========================================================= -->
+      <section id="sec-4" data-section="4" aria-label="Sección 4: Servicios básicos" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Servicios básicos
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="srv-water" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Acceso a agua potable
+            </label>
+            <select id="srv-water" name="water_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona</option>
+              <option value="continuo">Red domiciliaria continua</option>
+              <option value="racionado">Racionada o por días</option>
+              <option value="sin_red">Sin red (pozos o pipas)</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="srv-electricity" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Electricidad y alumbrado
+            </label>
+            <select id="srv-electricity" name="electricity_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona</option>
+              <option value="completa">Cobertura eléctrica completa</option>
+              <option value="parcial">Cobertura parcial / sin alumbrado</option>
+              <option value="deficiente">Cortes frecuentes o sin red</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="srv-sanitation" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Saneamiento y drenajes
+            </label>
+            <select id="srv-sanitation" name="sanitation_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona</option>
+              <option value="alcantarillado">Red de alcantarillado</option>
+              <option value="fosas_letrinas">Fosas sépticas o letrinas</option>
+              <option value="deficiente">Vertido abierto o déficit severo</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="srv-waste" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Recolección de residuos
+            </label>
+            <select id="srv-waste" name="waste_collection" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="regular">Recolección municipal regular</option>
+              <option value="irregular">Esporádica o solo en vías principales</option>
+              <option value="inexistente">Sin servicio (quema o botaderos)</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="srv-connectivity" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Conectividad (telefonía e internet)
+            </label>
+            <select id="srv-connectivity" name="connectivity" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="buena">Señal móvil e internet disponibles</option>
+              <option value="limitada">Señal intermitente o solo datos móviles</option>
+              <option value="nula">Sin cobertura en gran parte del sector</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 5: Problemas y necesidades prioritarias           -->
+      <!-- ========================================================= -->
+      <section id="sec-5" data-section="5" aria-label="Sección 5: Problemas y necesidades prioritarias" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Problemas y necesidades prioritarias
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="priority-deficits" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Principales deficiencias territoriales identificadas
+          </label>
+          <textarea id="priority-deficits" name="territorial_deficits" rows="2" placeholder="Ej. Falta de drenaje pluvial en calle principal y racionamiento de agua potable." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="affected-population" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Población afectada
+            </label>
+            <input id="affected-population" name="affected_population" type="text" placeholder="Ej. 260 familias de la zona baja" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="identified-causes" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Causas identificadas
+            </label>
+            <input id="identified-causes" name="identified_causes" type="text" placeholder="Ej. Crecimiento sin planificación y falta de inversión municipal" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="intervention-needs" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Necesidades de intervención
+            </label>
+            <textarea id="intervention-needs" name="intervention_needs" rows="2" placeholder="Ej. Mejoramiento de acceso vial, comité de gestión hídrica y alumbrado." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="available-resources" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Recursos disponibles en el territorio
+            </label>
+            <textarea id="available-resources" name="available_resources" rows="2" placeholder="Ej. Junta comunal activa, mano de obra vecinal y terreno municipal." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div id="save-confirmation" class="hidden bg-success-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-success-container">
+            Levantamiento guardado para análisis
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            La información territorial quedó estructurada y lista para enviarse al servicio FastAPI.
+          </p>
+        </div>
+      </section>
+
+      <!-- Barra inferior de acciones -->
+      <footer class="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+        <button type="button" onclick="saveProgress(true)" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar avance</span>
+        </button>
+
+        <button id="btn-submit-intake" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar y continuar</span>
+        </button>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    let activeProjectId = 'proj-local';
+    let activeProjectName = 'Fortalecimiento comunitario en San Miguel';
+
+    try {
+      const savedName = localStorage.getItem('comunilab_wizard_name');
+      const savedId = localStorage.getItem('comunilab_active_project');
+      if (savedName) {
+        activeProjectName = savedName;
+        document.getElementById('project-title-display').textContent = savedName;
+      }
+      if (savedId) activeProjectId = savedId;
+    } catch (_) {}
+
+    function toggleUnknown(inputId, isUnknown) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.disabled = isUnknown;
+      if (isUnknown) {
+        el.value = '';
+        el.placeholder = 'No disponible';
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const sections = document.querySelectorAll('[data-section]');
+      let filled = 0;
+
+      sections.forEach(function(sec) {
+        const n = sec.getAttribute('data-section');
+        let hasData = false;
+        sec.querySelectorAll('input, select, textarea').forEach(function(ctrl) {
+          if (ctrl.type === 'checkbox' || ctrl.type === 'radio') {
+            if (ctrl.checked) hasData = true;
+          } else if ((ctrl.value || '').trim().length > 0) {
+            hasData = true;
+          }
+        });
+        if (hasData) filled += 1;
+
+        const link = document.querySelector('[data-sec-link="' + n + '"]');
+        if (link) {
+          if (hasData) {
+            link.classList.remove('bg-surface-container-low', 'border-outline-variant');
+            link.classList.add('bg-success-container', 'border-terracotta');
+          } else {
+            link.classList.remove('bg-success-container', 'border-terracotta');
+            link.classList.add('bg-surface-container-low', 'border-outline-variant');
+          }
+        }
+      });
+
+      const pct = Math.round((filled / 5) * 100);
+      const bar = document.getElementById('progress-bar-fill');
+      const lbl = document.getElementById('progress-label');
+      const pctEl = document.getElementById('progress-percent');
+      if (bar) bar.style.width = ((filled / 5) * 100).toFixed(0) + '%';
+      if (lbl) lbl.textContent = 'Progreso · ' + filled + ' de 5 secciones con datos';
+      if (pctEl) pctEl.textContent = pct + '%';
+    }
+
+    function buildFastApiPayload() {
+      const getChecked = function(name) {
+        return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(el) {
+          return el.value;
+        });
+      };
+      const val = function(id) {
+        const el = document.getElementById(id);
+        return el && !el.disabled ? (el.value || '').trim() || null : null;
+      };
+
+      return {
+        project_id: activeProjectId,
+        project_name: activeProjectName,
+        intervention_type: 'desarrollo_comunitario_y_territorial',
+        sections: {
+          territorial_characterization: {
+            location: val('terr-location'),
+            population_total: document.getElementById('terr-pop-unknown').checked ? 'unknown' : val('terr-population'),
+            housing_count: document.getElementById('terr-housing-unknown').checked ? 'unknown' : val('terr-housing'),
+            community_characteristics: val('terr-characteristics')
+          },
+          organization_and_participation: {
+            community_orgs: getChecked('community_orgs'),
+            local_leadership: val('org-leadership'),
+            citizen_participation: val('org-participation')
+          },
+          infrastructure_and_housing: {
+            roads_condition: val('infra-roads'),
+            housing_conditions: val('infra-housing'),
+            public_spaces: val('infra-public-spaces'),
+            community_infrastructure: val('infra-community')
+          },
+          basic_services: {
+            water_access: val('srv-water'),
+            electricity_access: val('srv-electricity'),
+            sanitation_access: val('srv-sanitation'),
+            waste_collection: val('srv-waste'),
+            connectivity: val('srv-connectivity')
+          },
+          priority_problems_and_needs: {
+            territorial_deficits: val('priority-deficits'),
+            affected_population: val('affected-population'),
+            identified_causes: val('identified-causes'),
+            intervention_needs: val('intervention-needs'),
+            available_resources: val('available-resources')
+          }
+        }
+      };
+    }
+
+    function saveProgress(explicit) {
+      const payload = buildFastApiPayload();
+      try {
+        localStorage.setItem('comunilab_intake_payload_' + activeProjectId, JSON.stringify(payload));
+      } catch (_) {}
+
+      const pill = document.getElementById('save-status-pill');
+      if (pill && explicit) {
+        pill.textContent = 'Avance guardado';
+        pill.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-success-container border border-outline-variant font-body text-body-sm text-on-success-container';
+      }
+      return payload;
+    }
+
+    function submitIntake(e) {
+      e.preventDefault();
+      saveProgress(true);
+      const banner = document.getElementById('save-confirmation');
+      if (banner) banner.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

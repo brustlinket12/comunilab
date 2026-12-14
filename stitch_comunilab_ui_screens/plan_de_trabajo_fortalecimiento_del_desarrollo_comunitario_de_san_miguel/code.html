@@ -1,0 +1,932 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de Trabajo — Fortalecimiento del desarrollo comunitario de San Miguel — ComuniLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Barra superior de navegación -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-3">
+      <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="min-h-[40px] inline-flex items-center justify-center px-3 py-1.5 rounded bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change shrink-0">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">← Volver a proyectos</span>
+      </a>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="save-status-pill" data-design-text-token="body-sm" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container border border-outline-variant font-body text-body-sm text-on-primary-container">
+          Generado por IA · En revisión
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+            <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+            <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-tight hidden sm:inline">ComuniLab</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full min-w-0 mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg flex-1">
+    <!-- ================================================================= -->
+    <!-- ENCABEZADO DEL DOCUMENTO DE PLANIFICACIÓN                         -->
+    <!-- ================================================================= -->
+    <section aria-label="Encabezado del plan de trabajo" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-2 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm uppercase">
+              Plan de Trabajo
+            </span>
+            <span id="plan-state-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-label-sm">
+              Borrador técnico · Listo para revisión
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">
+              Generado el 12 dic 2026
+            </span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+            Fortalecimiento del desarrollo comunitario de San Miguel
+          </h1>
+
+          
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          
+
+          <button type="button" onclick="openExportModal()" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M6 2.5H12L15.5 6V16.5C15.5 17.05 15.05 17.5 14.5 17.5H6C5.45 17.5 5 17.05 5 16.5V3.5C5 2.95 5.45 2.5 6 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+              <path d="M12 2.5V6H15.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Exportar PDF</span>
+          </button>
+
+          
+        </div>
+      </div>
+
+      <!-- Metadatos rápidos del plan -->
+      
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 1. RESUMEN EJECUTIVO (Diagnóstico + Objetivo general)            -->
+    <!-- ================================================================= -->
+    <section aria-label="Resumen ejecutivo" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+        <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+          Resumen ejecutivo
+        </h2>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          Síntesis diagnóstica
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary uppercase tracking-wider">
+            Diagnóstico comunitario
+          </span>
+          <p id="view-diagnosis" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            Acceso limitado a oportunidades de formación técnica y escasa participación comunitaria.
+          </p>
+          <textarea id="edit-diagnosis" rows="3" class="hidden w-full rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Acceso limitado a oportunidades de formación técnica y escasa participación comunitaria.</textarea>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success uppercase tracking-wider">
+            Objetivo general
+          </span>
+          <p id="view-general-objective" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+            Fortalecer las capacidades y oportunidades de desarrollo de la población.
+          </p>
+          <textarea id="edit-general-objective" rows="3" class="hidden w-full rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Fortalecer las capacidades y oportunidades de desarrollo de la población.</textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 2. OBJETIVOS ESPECÍFICOS                                          -->
+    <!-- ================================================================= -->
+    <section aria-label="Objetivos específicos" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+        <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+          Objetivos específicos
+        </h2>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          2 líneas de acción
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0 pt-0.5">OE 01</span>
+          <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+            <p id="view-obj-1" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Mejorar el acceso a capacitación técnica pertinente para jóvenes y personas adultas de la comunidad.
+            </p>
+            <input id="edit-obj-1" type="text" value="Mejorar el acceso a capacitación técnica pertinente para jóvenes y personas adultas de la comunidad." class="hidden w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums shrink-0 pt-0.5">OE 02</span>
+          <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+            <p id="view-obj-2" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              Promover la participación comunitaria activa y la articulación entre organizaciones locales.
+            </p>
+            <input id="edit-obj-2" type="text" value="Promover la participación comunitaria activa y la articulación entre organizaciones locales." class="hidden w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 3. PLAN DE ACTIVIDADES                                            -->
+    <!-- ================================================================= -->
+    <section aria-label="Plan de actividades" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Plan de actividades
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Modifica responsables o periodos directamente desde la fila, o agrega nuevas actividades al plan.
+          </p>
+        </div>
+
+        <button type="button" onclick="toggleAddActivityPanel()" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-terracotta hover:bg-surface-container-high transition-colors duration-state-change shrink-0 cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">+ Agregar actividad</span>
+        </button>
+      </div>
+
+      <!-- Panel inline para agregar actividad -->
+      <div id="add-activity-panel" class="hidden bg-surface-container-low border border-terracotta rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="title-md" class="font-display text-title-md text-primary">Nueva actividad</span>
+          <button type="button" onclick="toggleAddActivityPanel(false)" class="min-h-[36px] px-2.5 py-1 rounded text-on-surface-variant hover:bg-surface-container text-body-sm cursor-pointer">
+            Cancelar
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="new-act-name" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Nombre de la actividad</label>
+            <input id="new-act-name" type="text" placeholder="Ej. Feria comunitaria de emprendimientos" class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="new-act-owner" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Responsable</label>
+            <select id="new-act-owner" class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Coordinación del proyecto">Coordinación del proyecto</option>
+              <option value="Facilitadores">Facilitadores</option>
+              <option value="Organizaciones comunitarias">Organizaciones comunitarias</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="new-act-desc" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Descripción operativa</label>
+          <input id="new-act-desc" type="text" placeholder="Ej. Espacio abierto para presentar aprendizajes y vincular participantes." class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="new-act-start" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Mes de inicio</label>
+            <select id="new-act-start" class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="1">Mes 1</option>
+              <option value="2">Mes 2</option>
+              <option value="3">Mes 3</option>
+              <option value="4">Mes 4</option>
+              <option value="5" selected="">Mes 5</option>
+              <option value="6">Mes 6</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="new-act-end" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Mes de cierre</label>
+            <select id="new-act-end" class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="1">Mes 1</option>
+              <option value="2">Mes 2</option>
+              <option value="3">Mes 3</option>
+              <option value="4">Mes 4</option>
+              <option value="5">Mes 5</option>
+              <option value="6" selected="">Mes 6</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="new-act-resources" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Recursos</label>
+            <input id="new-act-resources" type="text" placeholder="Ej. Espacios comunitarios y equipos" class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="new-act-indicator" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Indicador asociado</label>
+            <input id="new-act-indicator" type="text" placeholder="Ej. Nivel de participación comunitaria" class="w-full min-h-[44px] rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="addActivity()" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Confirmar actividad</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vista de tabla en pantallas medianas y grandes -->
+      <div class="hidden md:block overflow-x-auto border border-outline-variant rounded-lg">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-3.5 py-3 font-mono text-label-sm uppercase text-on-surface-variant">Actividad y descripción</th>
+              <th scope="col" class="px-3.5 py-3 font-mono text-label-sm uppercase text-on-surface-variant">Responsable</th>
+              <th scope="col" class="px-3.5 py-3 font-mono text-label-sm uppercase text-on-surface-variant">Periodo</th>
+              <th scope="col" class="px-3.5 py-3 font-mono text-label-sm uppercase text-on-surface-variant">Recursos</th>
+              <th scope="col" class="px-3.5 py-3 font-mono text-label-sm uppercase text-on-surface-variant">Indicador asociado</th>
+            </tr>
+          </thead>
+          <tbody id="activities-table-body" class="divide-y divide-outline-variant"><tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change align-top"><td class="px-3.5 py-3 min-w-[240px]"><div class="flex flex-col gap-1"><span class="font-body text-label-lg text-on-surface">1. Identificar las necesidades de capacitación de la población</span><span class="font-body text-body-sm text-on-surface-variant">Mapeo participativo y encuestas breves para priorizar oficios y habilidades técnicas demandadas.</span></div></td><td class="px-3.5 py-3 min-w-[180px]"><select aria-label="Responsable de Identificar las necesidades de capacitación de la población" onchange="updateActivityField('act-1', 'owner', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto" selected="">Coordinación del proyecto</option><option value="Facilitadores">Facilitadores</option><option value="Organizaciones comunitarias">Organizaciones comunitarias</option></select></td><td class="px-3.5 py-3 min-w-[185px]"><div class="flex items-center gap-1.5"><select aria-label="Mes de inicio de Identificar las necesidades de capacitación de la población" onchange="updateActivityPeriod('act-1', 'start', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1" selected="">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select><span class="text-on-surface-variant text-body-sm">–</span><select aria-label="Mes de cierre de Identificar las necesidades de capacitación de la población" onchange="updateActivityPeriod('act-1', 'end', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2" selected="">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select></div></td><td class="px-3.5 py-3 min-w-[160px] font-body text-body-sm text-on-surface-variant">Espacios comunitarios y personal técnico</td><td class="px-3.5 py-3 min-w-[160px]"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface">Participantes capacitados</span></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change align-top"><td class="px-3.5 py-3 min-w-[240px]"><div class="flex flex-col gap-1"><span class="font-body text-label-lg text-on-surface">2. Organizar talleres de formación técnica</span><span class="font-body text-body-sm text-on-surface-variant">Desarrollo de módulos prácticos de capacitación técnica con acompañamiento en aula y práctica.</span></div></td><td class="px-3.5 py-3 min-w-[180px]"><select aria-label="Responsable de Organizar talleres de formación técnica" onchange="updateActivityField('act-2', 'owner', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto">Coordinación del proyecto</option><option value="Facilitadores" selected="">Facilitadores</option><option value="Organizaciones comunitarias">Organizaciones comunitarias</option></select></td><td class="px-3.5 py-3 min-w-[185px]"><div class="flex items-center gap-1.5"><select aria-label="Mes de inicio de Organizar talleres de formación técnica" onchange="updateActivityPeriod('act-2', 'start', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2" selected="">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select><span class="text-on-surface-variant text-body-sm">–</span><select aria-label="Mes de cierre de Organizar talleres de formación técnica" onchange="updateActivityPeriod('act-2', 'end', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5" selected="">Mes 5</option><option value="6">Mes 6</option></select></div></td><td class="px-3.5 py-3 min-w-[160px] font-body text-body-sm text-on-surface-variant">Materiales educativos, equipos y personal técnico</td><td class="px-3.5 py-3 min-w-[160px]"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface">Talleres realizados</span></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change align-top"><td class="px-3.5 py-3 min-w-[240px]"><div class="flex flex-col gap-1"><span class="font-body text-label-lg text-on-surface">3. Desarrollar jornadas de participación comunitaria</span><span class="font-body text-body-sm text-on-surface-variant">Asambleas, mesas de trabajo y encuentros vecinales para fortalecer la organización local.</span></div></td><td class="px-3.5 py-3 min-w-[180px]"><select aria-label="Responsable de Desarrollar jornadas de participación comunitaria" onchange="updateActivityField('act-3', 'owner', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto">Coordinación del proyecto</option><option value="Facilitadores">Facilitadores</option><option value="Organizaciones comunitarias" selected="">Organizaciones comunitarias</option></select></td><td class="px-3.5 py-3 min-w-[185px]"><div class="flex items-center gap-1.5"><select aria-label="Mes de inicio de Desarrollar jornadas de participación comunitaria" onchange="updateActivityPeriod('act-3', 'start', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2" selected="">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select><span class="text-on-surface-variant text-body-sm">–</span><select aria-label="Mes de cierre de Desarrollar jornadas de participación comunitaria" onchange="updateActivityPeriod('act-3', 'end', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5" selected="">Mes 5</option><option value="6">Mes 6</option></select></div></td><td class="px-3.5 py-3 min-w-[160px] font-body text-body-sm text-on-surface-variant">Espacios comunitarios y materiales educativos</td><td class="px-3.5 py-3 min-w-[160px]"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface">Nivel de participación comunitaria</span></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change align-top"><td class="px-3.5 py-3 min-w-[240px]"><div class="flex flex-col gap-1"><span class="font-body text-label-lg text-on-surface">4. Evaluar los resultados de las actividades</span><span class="font-body text-body-sm text-on-surface-variant">Sistematización de aprendizajes, medición de indicadores y cierre participativo con la comunidad.</span></div></td><td class="px-3.5 py-3 min-w-[180px]"><select aria-label="Responsable de Evaluar los resultados de las actividades" onchange="updateActivityField('act-4', 'owner', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto" selected="">Coordinación del proyecto</option><option value="Facilitadores">Facilitadores</option><option value="Organizaciones comunitarias">Organizaciones comunitarias</option></select></td><td class="px-3.5 py-3 min-w-[185px]"><div class="flex items-center gap-1.5"><select aria-label="Mes de inicio de Evaluar los resultados de las actividades" onchange="updateActivityPeriod('act-4', 'start', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5" selected="">Mes 5</option><option value="6">Mes 6</option></select><span class="text-on-surface-variant text-body-sm">–</span><select aria-label="Mes de cierre de Evaluar los resultados de las actividades" onchange="updateActivityPeriod('act-4', 'end', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6" selected="">Mes 6</option></select></div></td><td class="px-3.5 py-3 min-w-[160px] font-body text-body-sm text-on-surface-variant">Personal técnico y espacios comunitarios</td><td class="px-3.5 py-3 min-w-[160px]"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface">Participantes capacitados</span></td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- Vista de tarjetas en móvil -->
+      <div id="activities-mobile-list" class="flex flex-col gap-3 md:hidden"><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3"><div class="flex flex-col gap-1"><span class="font-mono text-label-sm text-primary tabular-nums">ACTIVIDAD 01</span><h3 class="font-display text-title-md text-on-surface">Identificar las necesidades de capacitación de la población</h3><p class="font-body text-body-sm text-on-surface-variant">Mapeo participativo y encuestas breves para priorizar oficios y habilidades técnicas demandadas.</p></div><div class="grid grid-cols-1 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Responsable</span><select onchange="updateActivityField('act-1', 'owner', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto" selected="">Coordinación del proyecto</option><option value="Facilitadores">Facilitadores</option><option value="Organizaciones comunitarias">Organizaciones comunitarias</option></select></label><div class="grid grid-cols-2 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Inicio</span><select onchange="updateActivityPeriod('act-1', 'start', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1" selected="">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select></label><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Cierre</span><select onchange="updateActivityPeriod('act-1', 'end', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2" selected="">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select></label></div></div><div class="pt-2 border-t border-outline-variant flex flex-col gap-1 text-body-sm"><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Recursos:</strong> Espacios comunitarios y personal técnico</span><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Indicador:</strong> Participantes capacitados</span></div></article><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3"><div class="flex flex-col gap-1"><span class="font-mono text-label-sm text-primary tabular-nums">ACTIVIDAD 02</span><h3 class="font-display text-title-md text-on-surface">Organizar talleres de formación técnica</h3><p class="font-body text-body-sm text-on-surface-variant">Desarrollo de módulos prácticos de capacitación técnica con acompañamiento en aula y práctica.</p></div><div class="grid grid-cols-1 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Responsable</span><select onchange="updateActivityField('act-2', 'owner', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto">Coordinación del proyecto</option><option value="Facilitadores" selected="">Facilitadores</option><option value="Organizaciones comunitarias">Organizaciones comunitarias</option></select></label><div class="grid grid-cols-2 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Inicio</span><select onchange="updateActivityPeriod('act-2', 'start', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2" selected="">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select></label><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Cierre</span><select onchange="updateActivityPeriod('act-2', 'end', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5" selected="">Mes 5</option><option value="6">Mes 6</option></select></label></div></div><div class="pt-2 border-t border-outline-variant flex flex-col gap-1 text-body-sm"><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Recursos:</strong> Materiales educativos, equipos y personal técnico</span><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Indicador:</strong> Talleres realizados</span></div></article><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3"><div class="flex flex-col gap-1"><span class="font-mono text-label-sm text-primary tabular-nums">ACTIVIDAD 03</span><h3 class="font-display text-title-md text-on-surface">Desarrollar jornadas de participación comunitaria</h3><p class="font-body text-body-sm text-on-surface-variant">Asambleas, mesas de trabajo y encuentros vecinales para fortalecer la organización local.</p></div><div class="grid grid-cols-1 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Responsable</span><select onchange="updateActivityField('act-3', 'owner', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto">Coordinación del proyecto</option><option value="Facilitadores">Facilitadores</option><option value="Organizaciones comunitarias" selected="">Organizaciones comunitarias</option></select></label><div class="grid grid-cols-2 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Inicio</span><select onchange="updateActivityPeriod('act-3', 'start', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2" selected="">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6">Mes 6</option></select></label><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Cierre</span><select onchange="updateActivityPeriod('act-3', 'end', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5" selected="">Mes 5</option><option value="6">Mes 6</option></select></label></div></div><div class="pt-2 border-t border-outline-variant flex flex-col gap-1 text-body-sm"><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Recursos:</strong> Espacios comunitarios y materiales educativos</span><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Indicador:</strong> Nivel de participación comunitaria</span></div></article><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3"><div class="flex flex-col gap-1"><span class="font-mono text-label-sm text-primary tabular-nums">ACTIVIDAD 04</span><h3 class="font-display text-title-md text-on-surface">Evaluar los resultados de las actividades</h3><p class="font-body text-body-sm text-on-surface-variant">Sistematización de aprendizajes, medición de indicadores y cierre participativo con la comunidad.</p></div><div class="grid grid-cols-1 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Responsable</span><select onchange="updateActivityField('act-4', 'owner', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="Coordinación del proyecto" selected="">Coordinación del proyecto</option><option value="Facilitadores">Facilitadores</option><option value="Organizaciones comunitarias">Organizaciones comunitarias</option></select></label><div class="grid grid-cols-2 gap-2"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Inicio</span><select onchange="updateActivityPeriod('act-4', 'start', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5" selected="">Mes 5</option><option value="6">Mes 6</option></select></label><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Cierre</span><select onchange="updateActivityPeriod('act-4', 'end', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><option value="1">Mes 1</option><option value="2">Mes 2</option><option value="3">Mes 3</option><option value="4">Mes 4</option><option value="5">Mes 5</option><option value="6" selected="">Mes 6</option></select></label></div></div><div class="pt-2 border-t border-outline-variant flex flex-col gap-1 text-body-sm"><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Recursos:</strong> Personal técnico y espacios comunitarios</span><span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Indicador:</strong> Participantes capacitados</span></div></article></div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 4. CRONOGRAMA VISUAL DE SEIS MESES                                -->
+    <!-- ================================================================= -->
+    <section aria-label="Cronograma de seis meses" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+        <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+          Cronograma de ejecución (6 meses)
+        </h2>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          Mes 1 – Mes 6
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <div class="min-w-[540px] flex flex-col gap-2">
+          <!-- Cabecera de meses -->
+          <div class="grid grid-cols-12 gap-2 items-center pb-2 border-b border-outline-variant">
+            <div class="col-span-5 font-mono text-label-sm uppercase text-on-surface-variant">Actividad</div>
+            <div class="col-span-7 grid grid-cols-6 gap-1 text-center">
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 1</span>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 2</span>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 3</span>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 4</span>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 5</span>
+              <span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 6</span>
+            </div>
+          </div>
+
+          <div id="timeline-rows" class="flex flex-col divide-y divide-outline-variant"><div class="grid grid-cols-12 gap-2 items-center py-2.5"><div class="col-span-5 pr-2 min-w-0"><span class="font-body text-body-sm text-on-surface block">1. Identificar las necesidades de capacitación de la población</span><span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 1 – Mes 2</span></div><div class="col-span-7 grid grid-cols-6 gap-1"><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 1"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 2"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div></div></div><div class="grid grid-cols-12 gap-2 items-center py-2.5"><div class="col-span-5 pr-2 min-w-0"><span class="font-body text-body-sm text-on-surface block">2. Organizar talleres de formación técnica</span><span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 2 – Mes 5</span></div><div class="col-span-7 grid grid-cols-6 gap-1"><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 2"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 3"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 4"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 5"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div></div></div><div class="grid grid-cols-12 gap-2 items-center py-2.5"><div class="col-span-5 pr-2 min-w-0"><span class="font-body text-body-sm text-on-surface block">3. Desarrollar jornadas de participación comunitaria</span><span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 2 – Mes 5</span></div><div class="col-span-7 grid grid-cols-6 gap-1"><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 2"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 3"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 4"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 5"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div></div></div><div class="grid grid-cols-12 gap-2 items-center py-2.5"><div class="col-span-5 pr-2 min-w-0"><span class="font-body text-body-sm text-on-surface block">4. Evaluar los resultados de las actividades</span><span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes 5 – Mes 6</span></div><div class="col-span-7 grid grid-cols-6 gap-1"><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 5"></div></div><div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center"><div class="w-full h-full rounded bg-primary" title="Mes 6"></div></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 5. INDICADORES Y RESULTADOS ESPERADOS                             -->
+    <!-- ================================================================= -->
+    <section aria-label="Indicadores y resultados esperados" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+        <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+          Indicadores y resultados esperados
+        </h2>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          Seguimiento y metas
+        </span>
+      </div>
+
+      <div id="indicators-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2.5"><div class="flex items-center justify-between gap-2"><span class="font-mono text-label-sm text-primary uppercase tabular-nums">IND 01</span><span class="font-body text-body-sm text-on-surface-variant">Línea base: 12 personas</span></div><input type="text" aria-label="Nombre del indicador" value="Participantes capacitados" oninput="updateIndicator('ind-1', 'name', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-display text-title-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Meta a 6 meses</span><input type="text" value="80 personas" oninput="updateIndicator('ind-1', 'target', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-body text-body-md text-primary tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></label><span class="font-body text-body-sm text-on-surface-variant">Verificación: Listas de asistencia y certificados</span></article><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2.5"><div class="flex items-center justify-between gap-2"><span class="font-mono text-label-sm text-primary uppercase tabular-nums">IND 02</span><span class="font-body text-body-sm text-on-surface-variant">Línea base: 0 talleres locales</span></div><input type="text" aria-label="Nombre del indicador" value="Talleres realizados" oninput="updateIndicator('ind-2', 'name', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-display text-title-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Meta a 6 meses</span><input type="text" value="12 talleres técnicos" oninput="updateIndicator('ind-2', 'target', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-body text-body-md text-primary tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></label><span class="font-body text-body-sm text-on-surface-variant">Verificación: Bitácoras de facilitadores</span></article><article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2.5"><div class="flex items-center justify-between gap-2"><span class="font-mono text-label-sm text-primary uppercase tabular-nums">IND 03</span><span class="font-body text-body-sm text-on-surface-variant">Línea base: 30% de asistencia</span></div><input type="text" aria-label="Nombre del indicador" value="Nivel de participación comunitaria" oninput="updateIndicator('ind-3', 'name', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-display text-title-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><label class="flex flex-col gap-1"><span class="font-mono text-label-sm text-on-surface-variant uppercase">Meta a 6 meses</span><input type="text" value="75% de asistencia activa" oninput="updateIndicator('ind-3', 'target', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-body text-body-md text-primary tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></label><span class="font-body text-body-sm text-on-surface-variant">Verificación: Actas de jornadas comunitarias</span></article></div>
+
+      <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-success uppercase tracking-wider">
+          Resultados esperados al cierre del semestre
+        </span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-success mt-2 shrink-0" aria-hidden="true"></span>
+            <div class="flex flex-col gap-1 min-w-0 flex-1">
+              <p id="view-result-1" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Mayor acceso a formación técnica para la población joven y adulta de San Miguel.
+              </p>
+              <input id="edit-result-1" type="text" value="Mayor acceso a formación técnica para la población joven y adulta de San Miguel." class="hidden w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-success mt-2 shrink-0" aria-hidden="true"></span>
+            <div class="flex flex-col gap-1 min-w-0 flex-1">
+              <p id="view-result-2" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Fortalecimiento de la organización comunitaria y de la corresponsabilidad vecinal.
+              </p>
+              <input id="edit-result-2" type="text" value="Fortalecimiento de la organización comunitaria y de la corresponsabilidad vecinal." class="hidden w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 6. RIESGOS Y OBSERVACIONES                                        -->
+    <!-- ================================================================= -->
+    <section aria-label="Riesgos y observaciones" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+        <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+          Riesgos y observaciones
+        </h2>
+        <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">
+          Mitigación operativa
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="bg-warning-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-warning-container uppercase tracking-wider">
+            Riesgos identificados
+          </span>
+          <p id="view-risks" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Baja disponibilidad horaria de personas trabajadoras durante los talleres y posible saturación de espacios comunitarios en los meses 3 y 4.
+          </p>
+          <textarea id="edit-risks" rows="3" class="hidden w-full rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Baja disponibilidad horaria de personas trabajadoras durante los talleres y posible saturación de espacios comunitarios en los meses 3 y 4.</textarea>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase tracking-wider">
+            Observaciones técnicas
+          </span>
+          <p id="view-observations" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            Se recomienda programar los talleres técnicos en horarios vespertinos o de fin de semana y confirmar los espacios comunitarios con 15 días de anticipación.
+          </p>
+          <textarea id="edit-observations" rows="3" class="hidden w-full rounded-lg bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Se recomienda programar los talleres técnicos en horarios vespertinos o de fin de semana y confirmar los espacios comunitarios con 15 días de anticipación.</textarea>
+        </div>
+      </div>
+
+      <div id="plan-save-banner" class="hidden bg-success-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+        <span data-design-text-token="title-md" class="font-display text-title-md text-on-success-container">
+          Cambios guardados en el plan de trabajo
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Las actualizaciones en actividades, responsables, cronograma e indicadores quedaron almacenadas localmente en esta sesión.
+        </p>
+      </div>
+    </section>
+
+    <!-- Barra inferior de acciones -->
+    <footer class="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+      <button type="button" onclick="openExportModal()" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Exportar PDF</span>
+      </button>
+
+      <button type="button" onclick="savePlanChanges()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar cambios</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Modal de vista previa / exportación PDF -->
+  <div id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" class="hidden fixed inset-0 z-30 bg-warm-canvas/80 p-gutter-md flex items-center justify-center">
+    <div class="bg-surface border border-outline-variant rounded-lg max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary uppercase">Exportación documental</span>
+          <h3 id="export-modal-title" data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+            Documento listo para exportar a PDF
+          </h3>
+        </div>
+        <button type="button" onclick="closeExportModal()" class="min-h-[36px] px-2.5 py-1 rounded text-on-surface-variant hover:bg-surface-container cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        El plan «Fortalecimiento del desarrollo comunitario de San Miguel» incluye resumen ejecutivo, objetivos específicos, tabla de actividades, cronograma de 6 meses, indicadores y riesgos.
+      </p>
+
+      <div id="export-summary-box" class="bg-surface-container-low border border-outline-variant rounded-lg p-3 flex flex-col gap-1 text-body-sm text-on-surface tabular-nums"></div>
+
+      <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
+        <button type="button" onclick="closeExportModal()" class="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Volver al plan</span>
+        </button>
+        <button type="button" onclick="confirmPdfExport()" class="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Confirmar exportación PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNERS = [
+      'Coordinación del proyecto',
+      'Facilitadores',
+      'Organizaciones comunitarias'
+    ];
+
+    let isEditMode = false;
+
+    let planActivities = [
+      {
+        id: 'act-1',
+        name: 'Identificar las necesidades de capacitación de la población',
+        description: 'Mapeo participativo y encuestas breves para priorizar oficios y habilidades técnicas demandadas.',
+        owner: 'Coordinación del proyecto',
+        startMonth: 1,
+        endMonth: 2,
+        resources: 'Espacios comunitarios y personal técnico',
+        indicator: 'Participantes capacitados'
+      },
+      {
+        id: 'act-2',
+        name: 'Organizar talleres de formación técnica',
+        description: 'Desarrollo de módulos prácticos de capacitación técnica con acompañamiento en aula y práctica.',
+        owner: 'Facilitadores',
+        startMonth: 2,
+        endMonth: 5,
+        resources: 'Materiales educativos, equipos y personal técnico',
+        indicator: 'Talleres realizados'
+      },
+      {
+        id: 'act-3',
+        name: 'Desarrollar jornadas de participación comunitaria',
+        description: 'Asambleas, mesas de trabajo y encuentros vecinales para fortalecer la organización local.',
+        owner: 'Organizaciones comunitarias',
+        startMonth: 2,
+        endMonth: 5,
+        resources: 'Espacios comunitarios y materiales educativos',
+        indicator: 'Nivel de participación comunitaria'
+      },
+      {
+        id: 'act-4',
+        name: 'Evaluar los resultados de las actividades',
+        description: 'Sistematización de aprendizajes, medición de indicadores y cierre participativo con la comunidad.',
+        owner: 'Coordinación del proyecto',
+        startMonth: 5,
+        endMonth: 6,
+        resources: 'Personal técnico y espacios comunitarios',
+        indicator: 'Participantes capacitados'
+      }
+    ];
+
+    let planIndicators = [
+      {
+        id: 'ind-1',
+        name: 'Participantes capacitados',
+        target: '80 personas',
+        baseline: 'Línea base: 12 personas',
+        verification: 'Listas de asistencia y certificados'
+      },
+      {
+        id: 'ind-2',
+        name: 'Talleres realizados',
+        target: '12 talleres técnicos',
+        baseline: 'Línea base: 0 talleres locales',
+        verification: 'Bitácoras de facilitadores'
+      },
+      {
+        id: 'ind-3',
+        name: 'Nivel de participación comunitaria',
+        target: '75% de asistencia activa',
+        baseline: 'Línea base: 30% de asistencia',
+        verification: 'Actas de jornadas comunitarias'
+      }
+    ];
+
+    try {
+      const saved = localStorage.getItem('comunilab_workplan_san_miguel');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed.activities) && parsed.activities.length) planActivities = parsed.activities;
+        if (Array.isArray(parsed.indicators) && parsed.indicators.length) planIndicators = parsed.indicators;
+      }
+    } catch (_) {}
+
+    function renderActivities() {
+      const tbody = document.getElementById('activities-table-body');
+      const mobileList = document.getElementById('activities-mobile-list');
+      if (!tbody || !mobileList) return;
+
+      tbody.innerHTML = '';
+      mobileList.innerHTML = '';
+
+      planActivities.forEach(function(act, index) {
+        const ownerOptions = OWNERS.map(function(owner) {
+          return '<option value="' + owner + '"' + (act.owner === owner ? ' selected' : '') + '>' + owner + '</option>';
+        }).join('');
+
+        const startOptions = [1, 2, 3, 4, 5, 6].map(function(m) {
+          return '<option value="' + m + '"' + (act.startMonth === m ? ' selected' : '') + '>Mes ' + m + '</option>';
+        }).join('');
+
+        const endOptions = [1, 2, 3, 4, 5, 6].map(function(m) {
+          return '<option value="' + m + '"' + (act.endMonth === m ? ' selected' : '') + '>Mes ' + m + '</option>';
+        }).join('');
+
+        // Desktop table row
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-container-low/60 transition-colors duration-state-change align-top';
+        tr.innerHTML =
+          '<td class="px-3.5 py-3 min-w-[240px]">' +
+            '<div class="flex flex-col gap-1">' +
+              '<span class="font-body text-label-lg text-on-surface">' + (index + 1) + '. ' + act.name + '</span>' +
+              '<span class="font-body text-body-sm text-on-surface-variant">' + act.description + '</span>' +
+            '</div>' +
+          '</td>' +
+          '<td class="px-3.5 py-3 min-w-[180px]">' +
+            '<select aria-label="Responsable de ' + act.name + '" onchange="updateActivityField(\'' + act.id + '\', \'owner\', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-body-sm text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+              ownerOptions +
+            '</select>' +
+          '</td>' +
+          '<td class="px-3.5 py-3 min-w-[185px]">' +
+            '<div class="flex items-center gap-1.5">' +
+              '<select aria-label="Mes de inicio de ' + act.name + '" onchange="updateActivityPeriod(\'' + act.id + '\', \'start\', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+                startOptions +
+              '</select>' +
+              '<span class="text-on-surface-variant text-body-sm">–</span>' +
+              '<select aria-label="Mes de cierre de ' + act.name + '" onchange="updateActivityPeriod(\'' + act.id + '\', \'end\', this.value)" class="w-full min-h-[40px] rounded bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-sm text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+                endOptions +
+              '</select>' +
+            '</div>' +
+          '</td>' +
+          '<td class="px-3.5 py-3 min-w-[160px] font-body text-body-sm text-on-surface-variant">' + act.resources + '</td>' +
+          '<td class="px-3.5 py-3 min-w-[160px]">' +
+            '<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface">' +
+              act.indicator +
+            '</span>' +
+          '</td>';
+        tbody.appendChild(tr);
+
+        // Mobile card
+        const card = document.createElement('article');
+        card.className = 'bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-3';
+        card.innerHTML =
+          '<div class="flex flex-col gap-1">' +
+            '<span class="font-mono text-label-sm text-primary tabular-nums">ACTIVIDAD 0' + (index + 1) + '</span>' +
+            '<h3 class="font-display text-title-md text-on-surface">' + act.name + '</h3>' +
+            '<p class="font-body text-body-sm text-on-surface-variant">' + act.description + '</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 gap-2">' +
+            '<label class="flex flex-col gap-1">' +
+              '<span class="font-mono text-label-sm text-on-surface-variant uppercase">Responsable</span>' +
+              '<select onchange="updateActivityField(\'' + act.id + '\', \'owner\', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+                ownerOptions +
+              '</select>' +
+            '</label>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<label class="flex flex-col gap-1">' +
+                '<span class="font-mono text-label-sm text-on-surface-variant uppercase">Inicio</span>' +
+                '<select onchange="updateActivityPeriod(\'' + act.id + '\', \'start\', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+                  startOptions +
+                '</select>' +
+              '</label>' +
+              '<label class="flex flex-col gap-1">' +
+                '<span class="font-mono text-label-sm text-on-surface-variant uppercase">Cierre</span>' +
+                '<select onchange="updateActivityPeriod(\'' + act.id + '\', \'end\', this.value)" class="w-full min-h-[44px] rounded bg-surface border border-outline-variant px-3 py-2 text-body-md text-on-surface tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+                  endOptions +
+                '</select>' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pt-2 border-t border-outline-variant flex flex-col gap-1 text-body-sm">' +
+            '<span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Recursos:</strong> ' + act.resources + '</span>' +
+            '<span class="text-on-surface-variant"><strong class="text-on-surface font-medium">Indicador:</strong> ' + act.indicator + '</span>' +
+          '</div>';
+        mobileList.appendChild(card);
+      });
+
+      const countEl = document.getElementById('meta-activities-count');
+      if (countEl) countEl.textContent = planActivities.length + ' actividades';
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-rows');
+      if (!container) return;
+      container.innerHTML = '';
+
+      planActivities.forEach(function(act, index) {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 gap-2 items-center py-2.5';
+
+        let cells = '';
+        for (let m = 1; m <= 6; m++) {
+          const active = m >= act.startMonth && m <= act.endMonth;
+          cells +=
+            '<div class="h-7 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center">' +
+              (active ? '<div class="w-full h-full rounded bg-primary" title="Mes ' + m + '"></div>' : '') +
+            '</div>';
+        }
+
+        row.innerHTML =
+          '<div class="col-span-5 pr-2 min-w-0">' +
+            '<span class="font-body text-body-sm text-on-surface block">' + (index + 1) + '. ' + act.name + '</span>' +
+            '<span class="font-mono text-label-sm text-on-surface-variant tabular-nums">Mes ' + act.startMonth + ' – Mes ' + act.endMonth + '</span>' +
+          '</div>' +
+          '<div class="col-span-7 grid grid-cols-6 gap-1">' +
+            cells +
+          '</div>';
+        container.appendChild(row);
+      });
+    }
+
+    function renderIndicators() {
+      const grid = document.getElementById('indicators-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      planIndicators.forEach(function(ind, idx) {
+        const card = document.createElement('article');
+        card.className = 'bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-2.5';
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-mono text-label-sm text-primary uppercase tabular-nums">IND 0' + (idx + 1) + '</span>' +
+            '<span class="font-body text-body-sm text-on-surface-variant">' + ind.baseline + '</span>' +
+          '</div>' +
+          '<input type="text" aria-label="Nombre del indicador" value="' + ind.name + '" oninput="updateIndicator(\'' + ind.id + '\', \'name\', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-display text-title-md text-on-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+          '<label class="flex flex-col gap-1">' +
+            '<span class="font-mono text-label-sm text-on-surface-variant uppercase">Meta a 6 meses</span>' +
+            '<input type="text" value="' + ind.target + '" oninput="updateIndicator(\'' + ind.id + '\', \'target\', this.value)" class="w-full min-h-[40px] rounded bg-surface border border-outline-variant px-3 py-1.5 font-body text-body-md text-primary tabular-nums focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">' +
+          '</label>' +
+          '<span class="font-body text-body-sm text-on-surface-variant">Verificación: ' + ind.verification + '</span>';
+        grid.appendChild(card);
+      });
+
+      const countEl = document.getElementById('meta-indicators-count');
+      if (countEl) countEl.textContent = planIndicators.length + ' indicadores';
+    }
+
+    function updateActivityField(id, field, value) {
+      planActivities = planActivities.map(function(act) {
+        if (act.id === id) act[field] = value;
+        return act;
+      });
+      renderTimeline();
+    }
+
+    function updateActivityPeriod(id, bound, val) {
+      const m = parseInt(val, 10);
+      planActivities = planActivities.map(function(act) {
+        if (act.id === id) {
+          if (bound === 'start') {
+            act.startMonth = m;
+            if (act.endMonth < m) act.endMonth = m;
+          } else {
+            act.endMonth = m;
+            if (act.startMonth > m) act.startMonth = m;
+          }
+        }
+        return act;
+      });
+      renderActivities();
+      renderTimeline();
+    }
+
+    function updateIndicator(id, field, value) {
+      planIndicators = planIndicators.map(function(ind) {
+        if (ind.id === id) ind[field] = value;
+        return ind;
+      });
+    }
+
+    function toggleAddActivityPanel(force) {
+      const panel = document.getElementById('add-activity-panel');
+      if (!panel) return;
+      const shouldShow = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      if (shouldShow) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function addActivity() {
+      const name = (document.getElementById('new-act-name').value || '').trim();
+      if (!name) return;
+
+      const owner = document.getElementById('new-act-owner').value;
+      const desc = (document.getElementById('new-act-desc').value || '').trim() || 'Actividad complementaria definida por el equipo técnico.';
+      let start = parseInt(document.getElementById('new-act-start').value, 10);
+      let end = parseInt(document.getElementById('new-act-end').value, 10);
+      if (end < start) end = start;
+      const resources = (document.getElementById('new-act-resources').value || '').trim() || 'Espacios comunitarios y personal técnico';
+      const indicator = (document.getElementById('new-act-indicator').value || '').trim() || 'Nivel de participación comunitaria';
+
+      planActivities.push({
+        id: 'act-' + Date.now(),
+        name: name,
+        description: desc,
+        owner: owner,
+        startMonth: start,
+        endMonth: end,
+        resources: resources,
+        indicator: indicator
+      });
+
+      document.getElementById('new-act-name').value = '';
+      document.getElementById('new-act-desc').value = '';
+      document.getElementById('new-act-resources').value = '';
+      document.getElementById('new-act-indicator').value = '';
+      toggleAddActivityPanel(false);
+      renderActivities();
+      renderTimeline();
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const pairs = [
+        ['view-diagnosis', 'edit-diagnosis'],
+        ['view-general-objective', 'edit-general-objective'],
+        ['view-obj-1', 'edit-obj-1'],
+        ['view-obj-2', 'edit-obj-2'],
+        ['view-result-1', 'edit-result-1'],
+        ['view-result-2', 'edit-result-2'],
+        ['view-risks', 'edit-risks'],
+        ['view-observations', 'edit-observations']
+      ];
+
+      pairs.forEach(function(pair) {
+        const viewEl = document.getElementById(pair[0]);
+        const editEl = document.getElementById(pair[1]);
+        if (!viewEl || !editEl) return;
+        if (isEditMode) {
+          editEl.value = viewEl.textContent.trim();
+          viewEl.classList.add('hidden');
+          editEl.classList.remove('hidden');
+        } else {
+          viewEl.textContent = editEl.value.trim();
+          editEl.classList.add('hidden');
+          viewEl.classList.remove('hidden');
+        }
+      });
+
+      const lbl = document.getElementById('btn-toggle-edit-label');
+      if (lbl) lbl.textContent = isEditMode ? 'Finalizar edición' : 'Editar plan';
+    }
+
+    function savePlanChanges() {
+      if (isEditMode) toggleEditMode();
+
+      try {
+        localStorage.setItem('comunilab_workplan_san_miguel', JSON.stringify({
+          activities: planActivities,
+          indicators: planIndicators,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (_) {}
+
+      const pill = document.getElementById('save-status-pill');
+      if (pill) {
+        pill.textContent = 'Cambios guardados';
+        pill.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-success-container border border-outline-variant font-body text-body-sm text-on-success-container';
+      }
+
+      const badge = document.getElementById('plan-state-badge');
+      if (badge) {
+        badge.textContent = 'Versión editada · Guardada';
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-label-sm';
+      }
+
+      const banner = document.getElementById('plan-save-banner');
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function openExportModal() {
+      const box = document.getElementById('export-summary-box');
+      if (box) {
+        box.innerHTML =
+          '<span><strong>Proyecto:</strong> Fortalecimiento del desarrollo comunitario de San Miguel</span>' +
+          '<span><strong>Actividades incluidas:</strong> ' + planActivities.length + ' (Mes 1 a Mes 6)</span>' +
+          '<span><strong>Indicadores:</strong> ' + planIndicators.length + ' con metas definidas</span>';
+      }
+      const modal = document.getElementById('export-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeExportModal() {
+      const modal = document.getElementById('export-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmPdfExport() {
+      closeExportModal();
+      const pill = document.getElementById('save-status-pill');
+      if (pill) {
+        pill.textContent = 'PDF listo en exportación';
+        pill.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-success-container border border-outline-variant font-body text-body-sm text-on-success-container';
+      }
+    }
+
+    renderActivities();
+    renderTimeline();
+    renderIndicators();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear nuevo proyecto — ComuniLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Barra superior de navegación -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-3">
+      <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="min-h-[40px] inline-flex items-center justify-center px-3 py-1.5 rounded bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">← Volver a proyectos</span>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+          <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+          <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+          <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+          <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+          <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+          <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-tight hidden sm:inline">ComuniLab</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl flex-1">
+    <!-- 1. Encabezado -->
+    <section aria-label="Encabezado de creación" class="flex flex-col gap-2">
+      
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+        Crear nuevo proyecto
+      </h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-2xl">
+        Define tu intervención y selecciona el tipo de diagnóstico que necesitas para comenzar.
+      </p>
+    </section>
+
+    <!-- Indicador de pasos del wizard -->
+    <nav aria-label="Progreso de creación" class="bg-surface border border-outline-variant rounded-lg p-3 sm:p-4">
+      <ol class="grid grid-cols-3 gap-2 sm:gap-4 items-center">
+        <li class="flex justify-center">
+          <span aria-current="step" aria-label="Paso 1" class="inline-flex items-center justify-center rounded-full p-1">
+            <span id="stepper-badge-1" class="w-8 h-8 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums">1</span>
+          </span>
+        </li>
+        <li class="flex justify-center">
+          <a href="../nuevo-proyecto-paso-2/CrearNuevoProyectoPaso2.html" aria-label="Ir al paso 2" class="inline-flex items-center justify-center rounded-full p-1 hover:bg-surface-container-low transition-colors duration-state-change">
+            <span id="stepper-badge-2" class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums">2</span>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="../nuevo-proyecto-paso-3/CrearNuevoProyectoPaso3.html" aria-label="Ir al paso 3" class="inline-flex items-center justify-center rounded-full p-1 hover:bg-surface-container-low transition-colors duration-state-change">
+            <span id="stepper-badge-3" class="w-8 h-8 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums">3</span>
+          </a>
+        </li>
+      </ol>
+      <div class="w-full h-1 bg-surface-container rounded-full overflow-hidden mt-3">
+        <div id="wizard-progress-bar" class="h-1 bg-terracotta transition-all duration-state-change" style="width: 33.33%;"></div>
+      </div>
+    </nav>
+
+    <form id="create-project-form" class="flex flex-col gap-gutter-lg flex-1 justify-between" novalidate onsubmit="submitNewProject(event)">
+      <!-- PASO 1: Nombre del proyecto -->
+      <section id="wizard-step-1" aria-label="Paso 1: Nombre del proyecto" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-primary tracking-wider">PASO 01 · IDENTIFICACIÓN</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant">OBLIGATORIO</span>
+          </div>
+          <label for="project-name" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+            Nombre del proyecto
+          </label>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Escribe un título claro que identifique la intervención y la comunidad o sector donde se ejecutará.
+          </p>
+        </div>
+
+        <input id="project-name" name="projectName" type="text" required oninput="updateWizardState()" placeholder="Ej. Fortalecimiento comunitario en San Miguel" class="w-full min-h-[48px] rounded-lg bg-surface-container-low border border-outline-variant px-4 py-3 text-body-lg text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+      </section>
+
+      <!-- PASO 2: Selección del tipo de intervención -->
+      <section id="wizard-step-2" aria-label="Paso 2: Tipo de intervención" class="hidden flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-primary tracking-wider">PASO 02 · FORMULARIO DE DIAGNÓSTICO</span>
+          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface text-balance">
+            ¿Qué tipo de intervención deseas desarrollar?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-2xl">
+            Selecciona el ámbito que mejor representa el propósito de tu proyecto. Esta elección determinará el formulario de diagnóstico que utilizarás.
+          </p>
+        </div>
+
+        <!-- Cuatro modalidades en tarjetas seleccionables -->
+        <div role="radiogroup" aria-label="Modalidad de diagnóstico" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Opción 01 -->
+          <button type="button" role="radio" aria-checked="false" data-type="desarrollo-humano" data-title="Desarrollo humano" data-subtitle="Educación, salud, bienestar e inclusión social." data-desc="Para intervenciones orientadas a mejorar las condiciones de vida, capacidades, oportunidades y bienestar de las personas." onclick="selectInterventionType(&#39;desarrollo-humano&#39;)" class="type-card group text-left bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-md cursor-pointer h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span data-design-text-token="mono-md" class="card-num font-mono text-mono-md text-primary tabular-nums">01</span>
+                  <span class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant bg-surface-container-low inline-flex items-center justify-center shrink-0 transition-colors duration-state-change" aria-hidden="true">
+                  <svg class="check-icon hidden w-3.5 h-3.5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+                  Desarrollo humano
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">
+                  Educación, salud, bienestar e inclusión social.
+                </p>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Para intervenciones orientadas a mejorar las condiciones de vida, capacidades, oportunidades y bienestar de las personas.
+              </p>
+            </div>
+          </button>
+
+          <!-- Opción 02 -->
+          <button type="button" role="radio" aria-checked="false" data-type="desarrollo-comunitario" data-title="Desarrollo comunitario" data-subtitle="Participación, organización y fortalecimiento territorial." data-desc="Para iniciativas que buscan mejorar la organización comunitaria, la participación ciudadana, la convivencia y las capacidades colectivas." onclick="selectInterventionType(&#39;desarrollo-comunitario&#39;)" class="type-card group text-left bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-md cursor-pointer h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span data-design-text-token="mono-md" class="card-num font-mono text-mono-md text-primary tabular-nums">02</span>
+                  <span class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="5" r="3"></circle>
+                      <circle cx="5" cy="19" r="3"></circle>
+                      <circle cx="19" cy="19" r="3"></circle>
+                      <path d="M10.5 7.5 6.5 16.5"></path>
+                      <path d="M13.5 7.5 17.5 16.5"></path>
+                      <path d="M8 19h8"></path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant bg-surface-container-low inline-flex items-center justify-center shrink-0 transition-colors duration-state-change" aria-hidden="true">
+                  <svg class="check-icon hidden w-3.5 h-3.5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+                  Desarrollo comunitario
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">
+                  Participación, organización y fortalecimiento territorial.
+                </p>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Para iniciativas que buscan mejorar la organización comunitaria, la participación ciudadana, la convivencia y las capacidades colectivas.
+              </p>
+            </div>
+          </button>
+
+          <!-- Opción 03 -->
+          <button type="button" role="radio" aria-checked="false" data-type="desarrollo-economico" data-title="Desarrollo económico y productivo" data-subtitle="Empleo, emprendimiento y generación de ingresos." data-desc="Para proyectos enfocados en mejorar las oportunidades económicas, desarrollar capacidades productivas, promover emprendimientos y fortalecer la inserción laboral." onclick="selectInterventionType(&#39;desarrollo-economico&#39;)" class="type-card group text-left bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-md cursor-pointer h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span data-design-text-token="mono-md" class="card-num font-mono text-mono-md text-primary tabular-nums">03</span>
+                  <span class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                      <path d="M2 13h20"></path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant bg-surface-container-low inline-flex items-center justify-center shrink-0 transition-colors duration-state-change" aria-hidden="true">
+                  <svg class="check-icon hidden w-3.5 h-3.5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+                  Desarrollo económico y productivo
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">
+                  Empleo, emprendimiento y generación de ingresos.
+                </p>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Para proyectos enfocados en mejorar las oportunidades económicas, desarrollar capacidades productivas, promover emprendimientos y fortalecer la inserción laboral.
+              </p>
+            </div>
+          </button>
+
+          <!-- Opción 04 -->
+          <button type="button" role="radio" aria-checked="false" data-type="medio-ambiente-habitat" data-title="Medio ambiente y hábitat" data-subtitle="Sostenibilidad, infraestructura y condiciones del entorno." data-desc="Para intervenciones relacionadas con conservación ambiental, saneamiento, vivienda, servicios básicos, infraestructura comunitaria y gestión de riesgos." onclick="selectInterventionType(&#39;medio-ambiente-habitat&#39;)" class="type-card group text-left bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg hover:bg-surface-container-low hover:border-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change flex flex-col justify-between gap-gutter-md cursor-pointer h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span data-design-text-token="mono-md" class="card-num font-mono text-mono-md text-primary tabular-nums">04</span>
+                  <span class="w-9 h-9 rounded-lg bg-surface-container border border-outline-variant inline-flex items-center justify-center text-on-surface shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 10.5 12 3l9 7.5"></path>
+                      <path d="M5 9.5V20h14V9.5"></path>
+                      <path d="M9 20v-6h6v6"></path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="radio-indicator w-6 h-6 rounded-full border-2 border-outline-variant bg-surface-container-low inline-flex items-center justify-center shrink-0 transition-colors duration-state-change" aria-hidden="true">
+                  <svg class="check-icon hidden w-3.5 h-3.5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-md" class="font-display text-headline-md text-on-surface">
+                  Medio ambiente y hábitat
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">
+                  Sostenibilidad, infraestructura y condiciones del entorno.
+                </p>
+              </div>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Para intervenciones relacionadas con conservación ambiental, saneamiento, vivienda, servicios básicos, infraestructura comunitaria y gestión de riesgos.
+              </p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 3: Confirmación antes de iniciar -->
+      <section id="wizard-step-3" aria-label="Paso 3: Confirmación" class="hidden bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-primary tracking-wider">PASO 03 · CONFIRMACIÓN</span>
+          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+            Revisa los datos antes de continuar
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Se preparará el expediente inicial con el formulario de diagnóstico seleccionado.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <dt data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant">NOMBRE DEL PROYECTO</dt>
+            <dd id="summary-project-name" data-design-text-token="title-md" class="font-display text-title-md text-on-surface text-balance">—</dd>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+            <dt data-design-text-token="label-sm" class="font-mono text-label-sm uppercase text-on-surface-variant">MODALIDAD DE DIAGNÓSTICO</dt>
+            <dd id="summary-type-title" data-design-text-token="title-md" class="font-display text-title-md text-primary text-balance">—</dd>
+            <dd id="summary-type-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Acciones inferiores del wizard -->
+      <footer class="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+          <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Cancelar</span>
+          </a>
+
+          <button id="btn-prev" type="button" onclick="prevStep()" class="hidden w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">← Anterior</span>
+          </button>
+        </div>
+
+        <div class="w-full sm:w-auto">
+          <button id="btn-next" type="button" onclick="nextStep()" disabled class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change disabled:bg-surface-container disabled:text-on-surface-variant disabled:border disabled:border-outline-variant disabled:cursor-not-allowed cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Siguiente →</span>
+          </button>
+
+          <button id="btn-continuar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" disabled class="hidden w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change disabled:bg-surface-container disabled:text-on-surface-variant disabled:border disabled:border-outline-variant disabled:cursor-not-allowed cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Continuar</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    let currentStep = 1;
+    let selectedType = null;
+    let selectedTypeMeta = { title: '', subtitle: '' };
+
+    function selectInterventionType(typeId) {
+      selectedType = typeId;
+      document.querySelectorAll('.type-card').forEach(function(card) {
+        const isSelected = card.getAttribute('data-type') === typeId;
+        card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        const indicator = card.querySelector('.radio-indicator');
+        const check = card.querySelector('.check-icon');
+
+        if (isSelected) {
+          selectedTypeMeta = {
+            title: card.getAttribute('data-title') || '',
+            subtitle: card.getAttribute('data-subtitle') || ''
+          };
+          card.classList.remove('bg-surface', 'border-outline-variant');
+          card.classList.add('bg-surface-container', 'border-terracotta', 'ring-1', 'ring-terracotta');
+          indicator.classList.remove('border-outline-variant', 'bg-surface-container-low');
+          indicator.classList.add('border-terracotta', 'bg-primary');
+          check.classList.remove('hidden');
+        } else {
+          card.classList.remove('bg-surface-container', 'border-terracotta', 'ring-1', 'ring-terracotta');
+          card.classList.add('bg-surface', 'border-outline-variant');
+          indicator.classList.remove('border-terracotta', 'bg-primary');
+          indicator.classList.add('border-outline-variant', 'bg-surface-container-low');
+          check.classList.add('hidden');
+        }
+      });
+      updateWizardState();
+    }
+
+    function goToStep(step) {
+      const nameVal = (document.getElementById('project-name').value || '').trim();
+      if (step === 2 && nameVal.length === 0) return;
+      if (step === 3 && (nameVal.length === 0 || selectedType === null)) return;
+      currentStep = step;
+      renderStep();
+    }
+
+    function nextStep() {
+      const nameVal = (document.getElementById('project-name').value || '').trim();
+      if (nameVal.length === 0) return;
+      try {
+        localStorage.setItem('comunilab_wizard_name', nameVal);
+      } catch (_) {}
+      window.location.href = '../nuevo-proyecto-paso-2/CrearNuevoProyectoPaso2.html';
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep -= 1;
+        renderStep();
+      }
+    }
+
+    function renderStep() {
+      [1, 2, 3].forEach(function(n) {
+        const sec = document.getElementById('wizard-step-' + n);
+        const badge = document.getElementById('stepper-badge-' + n);
+        const label = document.getElementById('stepper-label-' + n);
+        if (n === currentStep) {
+          sec.classList.remove('hidden');
+          badge.className = 'w-7 h-7 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums';
+          label.className = 'font-mono text-label-sm text-on-surface truncate';
+        } else if (n < currentStep) {
+          sec.classList.add('hidden');
+          badge.className = 'w-7 h-7 rounded-full bg-success-container text-on-success-container border border-outline-variant font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums';
+          label.className = 'font-mono text-label-sm text-on-surface truncate';
+        } else {
+          sec.classList.add('hidden');
+          badge.className = 'w-7 h-7 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-mono text-label-sm inline-flex items-center justify-center shrink-0 tabular-nums';
+          label.className = 'font-mono text-label-sm text-on-surface-variant truncate';
+        }
+      });
+
+      document.getElementById('wizard-progress-bar').style.width = (currentStep * 33.33) + '%';
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnContinuar = document.getElementById('btn-continuar');
+
+      if (currentStep === 1) {
+        btnPrev.classList.add('hidden');
+        btnNext.classList.remove('hidden');
+        btnContinuar.classList.add('hidden');
+      } else if (currentStep === 2) {
+        btnPrev.classList.remove('hidden');
+        btnNext.classList.remove('hidden');
+        btnContinuar.classList.add('hidden');
+      } else {
+        btnPrev.classList.remove('hidden');
+        btnNext.classList.add('hidden');
+        btnContinuar.classList.remove('hidden');
+        document.getElementById('summary-project-name').textContent = (document.getElementById('project-name').value || '').trim();
+        document.getElementById('summary-type-title').textContent = selectedTypeMeta.title;
+        document.getElementById('summary-type-subtitle').textContent = selectedTypeMeta.subtitle;
+      }
+
+      updateWizardState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateWizardState() {
+      const nameVal = (document.getElementById('project-name').value || '').trim();
+      const btnNext = document.getElementById('btn-next');
+      const btnContinuar = document.getElementById('btn-continuar');
+
+      if (currentStep === 1) {
+        btnNext.disabled = nameVal.length === 0;
+      } else if (currentStep === 2) {
+        btnNext.disabled = selectedType === null;
+      }
+      btnContinuar.disabled = !(nameVal.length > 0 && selectedType !== null);
+    }
+
+    function submitNewProject(e) {
+      e.preventDefault();
+      const nameVal = (document.getElementById('project-name').value || '').trim();
+      if (!nameVal || !selectedType) return;
+
+      const id = 'proj-' + Date.now();
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      try {
+        const stored = JSON.parse(localStorage.getItem('comunilab_custom_projects') || '[]');
+        stored.push({
+          id: id,
+          name: nameVal,
+          location: 'Por definir',
+          interventionType: selectedType,
+          status: 'NUEVO',
+          createdAt: todayIso,
+          createdLabel: 'Hoy',
+          updatedAt: todayIso,
+          updatedLabel: 'Hoy',
+          completedFields: 0
+        });
+        localStorage.setItem('comunilab_custom_projects', JSON.stringify(stored));
+        localStorage.setItem('comunilab_active_project', id);
+      } catch (_) {}
+
+      window.location.href = '../espacio-diseno/EspacioDeDiseno.html?id=' + encodeURIComponent(id) + '&tipo=' + encodeURIComponent(selectedType);
+    }
+  </script>
+
+
+</body></html>

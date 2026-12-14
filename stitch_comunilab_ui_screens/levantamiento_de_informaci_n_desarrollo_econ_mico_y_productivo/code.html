@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levantamiento de Información — Desarrollo Económico y Productivo — ComuniLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Barra superior de navegación -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-3">
+      <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="min-h-[40px] inline-flex items-center justify-center px-3 py-1.5 rounded bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">← Volver a proyectos</span>
+      </a>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="save-status-pill" data-design-text-token="body-sm" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface-variant">
+          Borrador
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+            <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+            <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-tight hidden sm:inline">ComuniLab</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full min-w-0 mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg flex-1">
+    <!-- Datos del proyecto heredados del Wizard (no se vuelven a pedir) -->
+    <section aria-label="Proyecto activo" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm uppercase">
+            Desarrollo Económico y Productivo
+          </span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">
+            Levantamiento de información
+          </span>
+        </div>
+        <h1 id="project-title-display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+          Fortalecimiento comunitario en San Miguel
+        </h1>
+      </div>
+
+      <button type="button" onclick="saveProgress(true)" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change shrink-0 cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar avance</span>
+      </button>
+    </section>
+
+    <!-- Indicador de progreso y navegación rápida entre secciones -->
+    
+
+    <!-- Formulario continuo de 5 secciones -->
+    <form id="intake-form" oninput="updateProgress()" onchange="updateProgress()" class="flex flex-col gap-gutter-lg" novalidate onsubmit="submitIntake(event)">
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 1: Caracterización económica                      -->
+      <!-- ========================================================= -->
+      <section id="sec-1" data-section="1" aria-label="Sección 1: Caracterización económica" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Caracterización económica
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Actividades económicas principales de la comunidad (selección múltiple)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="main_activities" value="agricultura_ganaderia" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Agricultura y ganadería</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="main_activities" value="comercio_local" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Comercio minorista y abarrotes</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="main_activities" value="oficios_construccion" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Oficios y construcción</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="main_activities" value="manufactura_artesania" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Artesanía, textil o alimentos</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="main_activities" value="servicios_transporte" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Servicios, turismo o transporte</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="main_activities" value="desconocido" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No disponible</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="econ-income-sources" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Fuentes de ingresos predominantes en los hogares
+            </label>
+            <select id="econ-income-sources" name="income_sources" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="cuenta_propia">Trabajo por cuenta propia / comercio</option>
+              <option value="jornal_temporal">Jornales agrícolas o trabajo temporal</option>
+              <option value="empleo_formal">Empleo asalariado fuera de la comunidad</option>
+              <option value="remesas_mixto">Mixto (actividad local y remesas)</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="econ-occupations" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Ocupaciones predominantes
+            </label>
+            <input id="econ-occupations" name="predominant_occupations" type="text" placeholder="Ej. Productores agrícolas, vendedores ambulantes, albañiles" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="econ-characteristics" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Características económicas generales de la comunidad (estacionalidad, dinamismo)
+          </label>
+          <textarea id="econ-characteristics" name="economic_characteristics" rows="2" placeholder="Ej. Economía dependiente de cosechas estacionales con baja circulación monetaria en época seca." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 2: Empleo y capacidades                           -->
+      <!-- ========================================================= -->
+      <section id="sec-2" data-section="2" aria-label="Sección 2: Empleo y capacidades" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Empleo y capacidades
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="emp-situation" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Situación laboral predominante
+            </label>
+            <select id="emp-situation" name="labor_situation" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="estable">Mayoría con ocupación continua</option>
+              <option value="informal_estacional">Predominio de informalidad o subempleo</option>
+              <option value="desempleo_alto">Alto desempleo juvenil y femenino</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="emp-data-quality" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Respaldo de los datos laborales
+            </label>
+            <select id="emp-data-quality" name="labor_data_quality" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="estimado">Dato estimado (percepción o sondeo)</option>
+              <option value="verificado">Dato verificado (censo o registro oficial)</option>
+              <option value="desconocido">Pendiente de verificar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="emp-informality" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+                Desempleo / informalidad estimada (%)
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="emp-informality-unknown" onchange="toggleUnknown(&#39;emp-informality&#39;, this.checked)" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-terracotta">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Desconocido</span>
+              </label>
+            </div>
+            <input id="emp-informality" name="informality_pct" type="number" min="0" max="100" placeholder="Ej. 65" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="emp-opportunities" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Oportunidades de empleo identificadas
+            </label>
+            <input id="emp-opportunities" name="employment_opportunities" type="text" placeholder="Ej. Demanda en agroindustria cercana y servicios técnicos" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Necesidades de capacitación prioritarias (selección múltiple)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="training_needs" value="oficios_tecnicos" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Oficios técnicos y mantenimiento</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="training_needs" value="gestion_negocios" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Gestión de pequeños negocios y costos</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="training_needs" value="produccion_sostenible" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Técnicas agrícolas o transformación de alimentos</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="training_needs" value="habilidades_digitales" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Habilidades digitales y ventas</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 3: Actividades productivas y emprendimiento       -->
+      <!-- ========================================================= -->
+      <section id="sec-3" data-section="3" aria-label="Sección 3: Actividades productivas y emprendimiento" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Actividades productivas y emprendimiento
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="prod-businesses" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+                Negocios o unidades productivas existentes
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="prod-businesses-unknown" onchange="toggleUnknown(&#39;prod-businesses&#39;, this.checked)" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-terracotta">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Desconocido</span>
+              </label>
+            </div>
+            <input id="prod-businesses" name="existing_businesses_count" type="number" min="0" placeholder="Ej. 35" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-entrepreneurship" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Estado de los emprendimientos locales
+            </label>
+            <select id="prod-entrepreneurship" name="entrepreneurship_status" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="consolidados">Emprendimientos activos con clientela estable</option>
+              <option value="incipientes">Iniciativas familiares incipientes o informales</option>
+              <option value="escasos">Muy pocos emprendimientos por falta de apoyo</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-local" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Producción local principal (bienes o servicios)
+            </label>
+            <input id="prod-local" name="local_production" type="text" placeholder="Ej. Hortalizas, lácteos artesanales, panadería y costura" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-new-opps" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Oportunidades de nuevas actividades productivas
+            </label>
+            <input id="prod-new-opps" name="new_productive_opportunities" type="text" placeholder="Ej. Valor agregado a frutas locales, talleres comunitarios" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 4: Recursos y comercialización                    -->
+      <!-- ========================================================= -->
+      <section id="sec-4" data-section="4" aria-label="Sección 4: Recursos y comercialización" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Recursos y comercialización
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="res-financing" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Acceso a financiamiento o capital semilla
+            </label>
+            <select id="res-financing" name="financing_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="disponible">Cooperativas o microcréditos accesibles</option>
+              <option value="limitado">Requisitos difíciles o tasas altas</option>
+              <option value="nulo">Sin acceso a financiamiento formal</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="res-tools" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Disponibilidad de herramientas y equipos
+            </label>
+            <select id="res-tools" name="tools_and_equipment" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="suficiente">Equipamiento básico suficiente</option>
+              <option value="obsoleto">Equipos insuficientes o deteriorados</option>
+              <option value="carencia">Carencia crítica de maquinaria o insumos</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="res-productive" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Recursos productivos locales (tierras, talleres, materias primas)
+            </label>
+            <input id="res-productive" name="productive_resources" type="text" placeholder="Ej. Parcelas comunales, agua de riego y centro de acopio" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="res-markets" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Transporte y acceso a mercados
+            </label>
+            <select id="res-markets" name="transport_and_markets" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="fluido">Buen transporte y venta directa en mercados</option>
+              <option value="intermediarios">Dependencia de intermediarios o flete caro</option>
+              <option value="aislado">Dificultad severa para sacar producción</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 5: Problemas y oportunidades prioritarias         -->
+      <!-- ========================================================= -->
+      <section id="sec-5" data-section="5" aria-label="Sección 5: Problemas y oportunidades prioritarias" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Problemas y oportunidades prioritarias
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="prio-barriers" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Principales barreras económicas identificadas
+          </label>
+          <textarea id="prio-barriers" name="economic_barriers" rows="2" placeholder="Ej. Baja diversificación productiva, falta de financiamiento y altos costos de traslado." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="prio-affected" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Población afectada
+            </label>
+            <input id="prio-affected" name="affected_population" type="text" placeholder="Ej. 140 jóvenes sin empleo y 60 pequeños productores" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prio-causes" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Causas identificadas
+            </label>
+            <input id="prio-causes" name="identified_causes" type="text" placeholder="Ej. Escasa formación técnica y venta sin valor agregado" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="prio-opps" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Oportunidades de desarrollo económico
+            </label>
+            <textarea id="prio-opps" name="development_opportunities" rows="2" placeholder="Ej. Asociatividad de productores, feria semanal y capacitación en oficios." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prio-resources" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Recursos disponibles en la comunidad
+            </label>
+            <textarea id="prio-resources" name="available_resources" rows="2" placeholder="Ej. Cooperativa local, espacio para mercado y red de emprendedoras." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div id="save-confirmation" class="hidden bg-success-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-success-container">
+            Levantamiento guardado para análisis
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            La información económica y productiva quedó estructurada y lista para enviarse al servicio FastAPI.
+          </p>
+        </div>
+      </section>
+
+      <!-- Barra inferior de acciones -->
+      <footer class="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+        <button type="button" onclick="saveProgress(true)" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar avance</span>
+        </button>
+
+        <button id="btn-submit-intake" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar y continuar</span>
+        </button>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    let activeProjectId = 'proj-local';
+    let activeProjectName = 'Fortalecimiento comunitario en San Miguel';
+
+    try {
+      const savedName = localStorage.getItem('comunilab_wizard_name');
+      const savedId = localStorage.getItem('comunilab_active_project');
+      if (savedName) {
+        activeProjectName = savedName;
+        document.getElementById('project-title-display').textContent = savedName;
+      }
+      if (savedId) activeProjectId = savedId;
+    } catch (_) {}
+
+    function toggleUnknown(inputId, isUnknown) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.disabled = isUnknown;
+      if (isUnknown) {
+        el.value = '';
+        el.placeholder = 'No disponible';
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const sections = document.querySelectorAll('[data-section]');
+      let filled = 0;
+
+      sections.forEach(function(sec) {
+        const n = sec.getAttribute('data-section');
+        let hasData = false;
+        sec.querySelectorAll('input, select, textarea').forEach(function(ctrl) {
+          if (ctrl.type === 'checkbox' || ctrl.type === 'radio') {
+            if (ctrl.checked) hasData = true;
+          } else if ((ctrl.value || '').trim().length > 0) {
+            hasData = true;
+          }
+        });
+        if (hasData) filled += 1;
+
+        const link = document.querySelector('[data-sec-link="' + n + '"]');
+        if (link) {
+          if (hasData) {
+            link.classList.remove('bg-surface-container-low', 'border-outline-variant');
+            link.classList.add('bg-success-container', 'border-terracotta');
+          } else {
+            link.classList.remove('bg-success-container', 'border-terracotta');
+            link.classList.add('bg-surface-container-low', 'border-outline-variant');
+          }
+        }
+      });
+
+      const pct = Math.round((filled / 5) * 100);
+      const bar = document.getElementById('progress-bar-fill');
+      const lbl = document.getElementById('progress-label');
+      const pctEl = document.getElementById('progress-percent');
+      if (bar) bar.style.width = ((filled / 5) * 100).toFixed(0) + '%';
+      if (lbl) lbl.textContent = 'Progreso · ' + filled + ' de 5 secciones con datos';
+      if (pctEl) pctEl.textContent = pct + '%';
+    }
+
+    function buildFastApiPayload() {
+      const getChecked = function(name) {
+        return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(el) {
+          return el.value;
+        });
+      };
+      const val = function(id) {
+        const el = document.getElementById(id);
+        return el && !el.disabled ? (el.value || '').trim() || null : null;
+      };
+
+      return {
+        project_id: activeProjectId,
+        project_name: activeProjectName,
+        intervention_type: 'desarrollo_economico_y_productivo',
+        sections: {
+          economic_characterization: {
+            main_activities: getChecked('main_activities'),
+            income_sources: val('econ-income-sources'),
+            predominant_occupations: val('econ-occupations'),
+            economic_characteristics: val('econ-characteristics')
+          },
+          employment_and_capabilities: {
+            labor_situation: val('emp-situation'),
+            labor_data_quality: val('emp-data-quality'),
+            informality_pct: document.getElementById('emp-informality-unknown').checked ? 'unknown' : val('emp-informality'),
+            employment_opportunities: val('emp-opportunities'),
+            training_needs: getChecked('training_needs')
+          },
+          productive_activities_and_entrepreneurship: {
+            existing_businesses_count: document.getElementById('prod-businesses-unknown').checked ? 'unknown' : val('prod-businesses'),
+            local_production: val('prod-local'),
+            entrepreneurship_status: val('prod-entrepreneurship'),
+            new_productive_opportunities: val('prod-new-opps')
+          },
+          resources_and_commercialization: {
+            financing_access: val('res-financing'),
+            tools_and_equipment: val('res-tools'),
+            productive_resources: val('res-productive'),
+            transport_and_markets: val('res-markets')
+          },
+          priority_problems_and_opportunities: {
+            economic_barriers: val('prio-barriers'),
+            affected_population: val('prio-affected'),
+            identified_causes: val('prio-causes'),
+            development_opportunities: val('prio-opps'),
+            available_resources: val('prio-resources')
+          }
+        }
+      };
+    }
+
+    function saveProgress(explicit) {
+      const payload = buildFastApiPayload();
+      try {
+        localStorage.setItem('comunilab_intake_payload_' + activeProjectId, JSON.stringify(payload));
+      } catch (_) {}
+
+      const pill = document.getElementById('save-status-pill');
+      if (pill && explicit) {
+        pill.textContent = 'Avance guardado';
+        pill.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-success-container border border-outline-variant font-body text-body-sm text-on-success-container';
+      }
+      return payload;
+    }
+
+    function submitIntake(e) {
+      e.preventDefault();
+      saveProgress(true);
+      const banner = document.getElementById('save-confirmation');
+      if (banner) banner.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

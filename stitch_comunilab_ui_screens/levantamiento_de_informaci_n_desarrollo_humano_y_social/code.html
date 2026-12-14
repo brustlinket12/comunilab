@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levantamiento de Información — Desarrollo Humano y Social — ComuniLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#FBBF24',
+        'primary': '#FBBF24',
+        'on-primary': '#141210',
+        'primary-hover': '#FCD34D',
+        'primary-container': '#2C2211',
+        'on-primary-container': '#FDE68A',
+        'warm-canvas': '#121413',
+        'field-canvas': '#121413',
+        'surface': '#1A1D1B',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#A3ABA5',
+        'surface-container-low': '#1E221F',
+        'surface-container': '#222623',
+        'surface-container-high': '#2A2F2B',
+        'outline': '#2E3430',
+        'outline-variant': '#2E3430',
+        'olive': '#34D399',
+        'success': '#34D399',
+        'on-success': '#132A20',
+        'success-container': '#132A20',
+        'on-success-container': '#34D399',
+        'amber': '#FBBF24',
+        'warning': '#FBBF24',
+        'on-warning': '#2C2211',
+        'warning-container': '#2C2211',
+        'on-warning-container': '#FBBF24',
+        'neutral-badge': '#222623',
+        'on-neutral-badge': '#A3ABA5',
+        'muted-red': '#F87171',
+        'error': '#F87171',
+        'on-error': '#2D1515',
+        'error-container': '#2D1515',
+        'on-error-container': '#F87171',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Onest"', 'sans-serif'],
+        'headline': ['"Onest"', 'sans-serif'],
+        'title': ['"Onest"', 'sans-serif'],
+        'body': ['"Onest"', 'sans-serif'],
+        'label': ['"Onest"', 'sans-serif'],
+        'mono': ['"Onest"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-canvas text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Barra superior de navegación -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-3">
+      <a href="../mis-proyectos/MisProyectos.html" data-component-id="button-ghost" data-component-type="button" data-component-variant="tertiary" class="min-h-[40px] inline-flex items-center justify-center px-3 py-1.5 rounded bg-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">← Volver a proyectos</span>
+      </a>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="save-status-pill" data-design-text-token="body-sm" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-body text-body-sm text-on-surface-variant">
+          Borrador
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M2.8 19.8C2.8 17.1 4.4 15 6.5 15C7.9 15 9.1 15.8 9.8 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="21.5" cy="10.5" r="2.3" fill="#F2EFE9"></circle>
+            <path d="M25.2 19.8C25.2 17.1 23.6 15 21.5 15C20.1 15 18.9 15.8 18.2 17" stroke="#F2EFE9" stroke-width="2.1" stroke-linecap="round"></path>
+            <circle cx="14" cy="7.5" r="2.75" fill="#FBBF24"></circle>
+            <path d="M8.8 20.2C8.8 16.5 11.1 13.6 14 13.6C16.9 13.6 19.2 16.5 19.2 20.2" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round"></path>
+            <path d="M4.5 23.2C7.2 24.9 10.5 25.6 14 25.6C17.5 25.6 20.8 24.9 23.5 23.2" stroke="#FBBF24" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface tracking-tight hidden sm:inline">ComuniLab</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full min-w-0 mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-lg flex-1">
+    <!-- Datos del proyecto heredados del Wizard (no se vuelven a pedir) -->
+    <section aria-label="Proyecto activo" class="bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm uppercase">
+            Desarrollo Humano y Social
+          </span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">
+            Levantamiento de información
+          </span>
+        </div>
+        <h1 id="project-title-display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+          Fortalecimiento comunitario en San Miguel
+        </h1>
+      </div>
+
+      <button type="button" onclick="saveProgress(true)" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change shrink-0 cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar avance</span>
+      </button>
+    </section>
+
+    <!-- Indicador de progreso y navegación rápida entre las 5 secciones -->
+    
+
+    <!-- Formulario continuo de 5 secciones -->
+    <form id="intake-form" oninput="updateProgress()" onchange="updateProgress()" class="flex flex-col gap-gutter-lg" novalidate onsubmit="submitIntake(event)">
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 1: Caracterización de la población                -->
+      <!-- ========================================================= -->
+      <section id="sec-1" data-section="1" aria-label="Sección 1: Caracterización de la población" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Caracterización de la población
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="pop-total" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+                Cantidad estimada de habitantes
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="pop-total-unknown" onchange="toggleUnknown(&#39;pop-total&#39;, this.checked)" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-terracotta">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Desconocido</span>
+              </label>
+            </div>
+            <input id="pop-total" name="population_total" type="number" min="0" placeholder="Ej. 2450" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="family-conditions" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Condiciones familiares predominantes
+            </label>
+            <select id="family-conditions" name="family_conditions" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="nuclear">Hogares nucleares (4–5 personas)</option>
+              <option value="extensa">Hogares extensos o multigeneracionales</option>
+              <option value="monoparental">Hogares monoparentales con alta dependencia</option>
+              <option value="desconocido">Dato no disponible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Distribución por edades predominante (selección múltiple)
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="age_distribution" value="primera_infancia" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Primera infancia (0–5 años)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="age_distribution" value="ninez" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Niñez escolar (6–12 años)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="age_distribution" value="jovenes" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Adolescentes y jóvenes (13–24)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="age_distribution" value="adultos" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Adultos (25–59 años)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="age_distribution" value="adulto_mayor" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Personas mayores (60+ años)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="age_distribution" value="desconocido" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No disponible</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Grupos vulnerables identificados en la comunidad
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="vulnerable_groups" value="ninez_riesgo" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Niñez y adolescencia en riesgo</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="vulnerable_groups" value="mujeres_jefas" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mujeres jefas de hogar o gestantes</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="vulnerable_groups" value="personas_discapacidad" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Personas con discapacidad</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="vulnerable_groups" value="adultos_mayores_solos" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Adultos mayores sin red de cuidado</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 2: Educación                                      -->
+      <!-- ========================================================= -->
+      <section id="sec-2" data-section="2" aria-label="Sección 2: Educación" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Educación
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="edu-access" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Acceso a centros educativos cercanos
+            </label>
+            <select id="edu-access" name="education_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="completo">Sí, cubre inicial, primaria y secundaria</option>
+              <option value="parcial">Parcial (solo primaria o niveles básicos)</option>
+              <option value="limitado">Sin centro en la comunidad (traslado largo)</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="edu-dropout" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+                Deserción escolar estimada (%)
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" onchange="toggleUnknown(&#39;edu-dropout&#39;, this.checked)" class="rounded border-outline-variant bg-surface-container text-primary focus:ring-terracotta">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">No disponible</span>
+              </label>
+            </div>
+            <input id="edu-dropout" name="education_dropout_pct" type="number" min="0" max="100" placeholder="Ej. 15" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="edu-attendance" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Situación de asistencia y permanencia escolar
+          </label>
+          <select id="edu-attendance" name="education_attendance" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value>Selecciona una opción</option>
+            <option value="regular">Asistencia regular en la mayoría de estudiantes</option>
+            <option value="irregular">Asistencia irregular (trabajo, transporte o clima)</option>
+            <option value="desercion_alta">Deserción elevada en secundaria o juventud</option>
+            <option value="desconocido">Desconocido</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Necesidades educativas y de formación prioritarias
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="education_needs" value="refuerzo_escolar" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Refuerzo escolar y lectura</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="education_needs" value="alfabetizacion" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Alfabetización de jóvenes y adultos</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="education_needs" value="materiales_infra" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Materiales, equipamiento o aulas</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low border border-outline-variant hover:border-terracotta cursor-pointer">
+              <input type="checkbox" name="education_needs" value="formacion_tecnica" class="rounded border-outline-variant bg-surface-container text-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Capacitación técnica y oficios</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 3: Salud y bienestar                              -->
+      <!-- ========================================================= -->
+      <section id="sec-3" data-section="3" aria-label="Sección 3: Salud y bienestar" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Salud y bienestar
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="health-access" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Acceso a servicios médicos
+            </label>
+            <select id="health-access" name="health_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="permanente">Centro de salud cercano con atención regular</option>
+              <option value="intermitente">Jornadas médicas esporádicas o sin medicamentos</option>
+              <option value="sin_acceso">Sin servicios médicos locales</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="health-nutrition" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Alimentación y nutrición
+            </label>
+            <select id="health-nutrition" name="nutrition_status" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="adecuada">Alimentación estable en la mayoría de hogares</option>
+              <option value="vulnerable">Dificultad estacional o baja variedad nutricional</option>
+              <option value="critica">Inseguridad alimentaria o desnutrición visible</option>
+              <option value="desconocido">No disponible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="living-conditions" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Condiciones generales de vida (agua, saneamiento, vivienda y entorno)
+          </label>
+          <textarea id="living-conditions" name="living_conditions" rows="2" placeholder="Ej. Acceso intermitente a agua segura y saneamiento básico limitado en sectores altos (o indicar si falta relevar)." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 4: Inclusión y protección social                  -->
+      <!-- ========================================================= -->
+      <section id="sec-4" data-section="4" aria-label="Sección 4: Inclusión y protección social" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Inclusión y protección social
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="inclusion-disability" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Atención a personas con discapacidad
+            </label>
+            <select id="inclusion-disability" name="disability_care" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="adecuada">Existen servicios y accesibilidad básica</option>
+              <option value="parcial">Atención parcial con barreras de movilidad</option>
+              <option value="nula">Sin atención ni espacios accesibles</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="social-programs" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Acceso a programas sociales
+            </label>
+            <select id="social-programs" name="social_programs_access" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>Selecciona una opción</option>
+              <option value="amplio">Cobertura amplia en familias elegibles</option>
+              <option value="limitado">Cobertura baja o trámites complejos</option>
+              <option value="nulo">Sin presencia de programas sociales</option>
+              <option value="desconocido">Desconocido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="equal-opportunities" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Igualdad de oportunidades y barreras observadas
+            </label>
+            <input id="equal-opportunities" name="equal_opportunities" type="text" placeholder="Ej. Brecha de participación juvenil o femenina" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="support-networks" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Redes de apoyo comunitarias o institucionales
+            </label>
+            <input id="support-networks" name="support_networks" type="text" placeholder="Ej. Comité vecinal, iglesia local, escuela" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECCIÓN 5: Problemas y necesidades prioritarias           -->
+      <!-- ========================================================= -->
+      <section id="sec-5" data-section="5" aria-label="Sección 5: Problemas y necesidades prioritarias" class="scroll-mt-20 bg-surface border border-outline-variant rounded-lg p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1 pb-3 border-b border-outline-variant">
+          
+          <h2 data-design-text-token="headline-lg" class="font-display text-title-md sm:text-headline-lg text-primary text-balance">
+            Problemas y necesidades prioritarias
+          </h2>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="priority-problems" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+            Principales problemas identificados
+          </label>
+          <textarea id="priority-problems" name="priority_problems" rows="2" placeholder="Ej. Deserción escolar en secundaria y falta de atención médica preventiva." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="affected-population" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Población afectada
+            </label>
+            <input id="affected-population" name="affected_population" type="text" placeholder="Ej. 180 jóvenes y 95 familias del sector norte" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="possible-causes" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Posibles causas
+            </label>
+            <input id="possible-causes" name="possible_causes" type="text" placeholder="Ej. Falta de transporte, ingresos bajos y escasez docente" class="w-full min-h-[44px] rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="intervention-needs" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Necesidades de intervención
+            </label>
+            <textarea id="intervention-needs" name="intervention_needs" rows="2" placeholder="Ej. Tutorías escolares, jornadas de salud y orientación familiar." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="available-resources" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">
+              Recursos disponibles en la comunidad
+            </label>
+            <textarea id="available-resources" name="available_resources" rows="2" placeholder="Ej. Casa comunal, 4 voluntarios y apoyo de la escuela local." class="w-full rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-terracotta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </div>
+        </div>
+
+        <div id="save-confirmation" class="hidden bg-success-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-display text-title-md text-on-success-container">
+            Levantamiento guardado para análisis
+          </span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            La información quedó estructurada y lista para enviarse al servicio de análisis.
+          </p>
+        </div>
+      </section>
+
+      <!-- Barra inferior de acciones -->
+      <footer class="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+        <button type="button" onclick="saveProgress(true)" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded bg-transparent text-on-surface border border-outline-variant hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar avance</span>
+        </button>
+
+        <button id="btn-submit-intake" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Guardar y continuar</span>
+        </button>
+      </footer>
+    </form>
+  </main>
+
+  <script>
+    let activeProjectId = 'proj-local';
+    let activeProjectName = 'Fortalecimiento comunitario en San Miguel';
+
+    try {
+      const savedName = localStorage.getItem('comunilab_wizard_name');
+      const savedId = localStorage.getItem('comunilab_active_project');
+      if (savedName) {
+        activeProjectName = savedName;
+        document.getElementById('project-title-display').textContent = savedName;
+      }
+      if (savedId) activeProjectId = savedId;
+    } catch (_) {}
+
+    function toggleUnknown(inputId, isUnknown) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.disabled = isUnknown;
+      if (isUnknown) {
+        el.value = '';
+        el.placeholder = 'No disponible';
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const sections = document.querySelectorAll('[data-section]');
+      let filled = 0;
+
+      sections.forEach(function(sec) {
+        const n = sec.getAttribute('data-section');
+        let hasData = false;
+        sec.querySelectorAll('input, select, textarea').forEach(function(ctrl) {
+          if (ctrl.type === 'checkbox' || ctrl.type === 'radio') {
+            if (ctrl.checked) hasData = true;
+          } else if ((ctrl.value || '').trim().length > 0) {
+            hasData = true;
+          }
+        });
+        if (hasData) filled += 1;
+
+        const link = document.querySelector('[data-sec-link="' + n + '"]');
+        if (link) {
+          if (hasData) {
+            link.classList.remove('bg-surface-container-low', 'border-outline-variant');
+            link.classList.add('bg-success-container', 'border-terracotta');
+          } else {
+            link.classList.remove('bg-success-container', 'border-terracotta');
+            link.classList.add('bg-surface-container-low', 'border-outline-variant');
+          }
+        }
+      });
+
+      const pct = Math.round((filled / 5) * 100);
+      const bar = document.getElementById('progress-bar-fill');
+      const lbl = document.getElementById('progress-label');
+      const pctEl = document.getElementById('progress-percent');
+      if (bar) bar.style.width = ((filled / 5) * 100).toFixed(0) + '%';
+      if (lbl) lbl.textContent = 'Progreso · ' + filled + ' de 5 secciones con datos';
+      if (pctEl) pctEl.textContent = pct + '%';
+    }
+
+    function buildFastApiPayload() {
+      const getChecked = function(name) {
+        return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function(el) {
+          return el.value;
+        });
+      };
+      const val = function(id) {
+        const el = document.getElementById(id);
+        return el && !el.disabled ? (el.value || '').trim() || null : null;
+      };
+
+      return {
+        project_id: activeProjectId,
+        project_name: activeProjectName,
+        intervention_type: 'desarrollo_humano_y_social',
+        sections: {
+          population_characterization: {
+            population_total: document.getElementById('pop-total-unknown').checked ? 'unknown' : val('pop-total'),
+            age_distribution: getChecked('age_distribution'),
+            vulnerable_groups: getChecked('vulnerable_groups'),
+            family_conditions: val('family-conditions')
+          },
+          education: {
+            education_access: val('edu-access'),
+            education_attendance: val('edu-attendance'),
+            education_dropout_pct: document.getElementById('edu-dropout').disabled ? 'unknown' : val('edu-dropout'),
+            education_needs: getChecked('education_needs')
+          },
+          health_and_wellbeing: {
+            health_access: val('health-access'),
+            nutrition_status: val('health-nutrition'),
+            living_conditions: val('living-conditions')
+          },
+          inclusion_and_protection: {
+            disability_care: val('inclusion-disability'),
+            equal_opportunities: val('equal-opportunities'),
+            social_programs_access: val('social-programs'),
+            support_networks: val('support-networks')
+          },
+          priority_problems_and_needs: {
+            priority_problems: val('priority-problems'),
+            affected_population: val('affected-population'),
+            possible_causes: val('possible-causes'),
+            intervention_needs: val('intervention-needs'),
+            available_resources: val('available-resources')
+          }
+        }
+      };
+    }
+
+    function saveProgress(explicit) {
+      const payload = buildFastApiPayload();
+      try {
+        localStorage.setItem('comunilab_intake_payload_' + activeProjectId, JSON.stringify(payload));
+      } catch (_) {}
+
+      const pill = document.getElementById('save-status-pill');
+      if (pill && explicit) {
+        pill.textContent = 'Avance guardado';
+        pill.className = 'hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-success-container border border-outline-variant font-body text-body-sm text-on-success-container';
+      }
+      return payload;
+    }
+
+    function submitIntake(e) {
+      e.preventDefault();
+      saveProgress(true);
+      const banner = document.getElementById('save-confirmation');
+      if (banner) banner.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
