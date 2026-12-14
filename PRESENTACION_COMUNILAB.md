@@ -1,90 +1,124 @@
-# ComuniLab — Guion de presentación (5 minutos)
+# ComuniLab — Presentación (5 minutos máximo)
 
-**Objetivo:** explicar qué es ComuniLab, cómo está construido y cómo funciona, en un tono natural.
-**Duración:** ~5 minutos (≈700 palabras). Los tiempos son orientativos.
-
----
-
-## 1. Apertura (40 s)
-
-Buenos días. Les voy a presentar **ComuniLab**, una plataforma web que ayuda a equipos comunitarios a convertir el levantamiento de campo en un plan de intervención claro, viable y auditable.
-
-La pregunta que nos motivó fue sencilla: ¿qué pasa después de recoger la información en el territorio? Muchas veces esa información se queda en formularios y no se traduce en un plan técnico que pueda revisarse, defenderse o ejecutarse.
+**Objetivo:** explicar qué es ComuniLab, cómo está construido y demostrarlo en vivo.
+**Duración:** 5 minutos exactos: 3 min 45 s de diapositivas + 1 min 15 s de demo.
+**Regla de oro:** si el tiempo aprieta, se recortan los detalles de las diapositivas 3 y 4, nunca la demo.
 
 ---
 
-## 2. El problema (45 s)
+## 1. Diapositiva 1 · Portada (30 s)
 
-En el trabajo comunitario se recogen datos sobre población, servicios, organización, infraestructura y prioridades. Pero pasar de esos datos a un plan requiere tiempo, metodología y experiencia técnica.
+**Mensaje:** ComuniLab convierte el levantamiento comunitario en un plan de intervención trazable, auditable y basado en evidencia.
 
-Además, con la IA aparece un riesgo nuevo: que el plan suene muy bien pero esté inventado. Nosotros quisimos evitar exactamente eso. ComuniLab no genera texto porque sí: genera un informe apoyado en el levantamiento real y en una metodología documentada, y además lo somete a una auditoría crítica.
+Qué decir:
 
----
+> «Buenos días. Les presento ComuniLab, una plataforma web que ayuda a equipos comunitarios a convertir el levantamiento de campo en un plan de intervención claro, viable y auditable. La pregunta que nos motivó fue sencilla: ¿qué pasa después de recoger la información en el territorio? Muchas veces se queda en formularios y no se traduce en un plan técnico que pueda revisarse, defenderse o ejecutarse.»
 
-## 3. Qué es ComuniLab (40 s)
+Puntos de apoyo:
 
-ComuniLab permite crear un proyecto, completar uno de cuatro formularios de levantamiento —desarrollo humano, desarrollo comunitario, desarrollo económico y medio ambiente— y, con esa información, generar un informe que incluye diagnóstico, objetivos, actividades, cronograma, indicadores, riesgos, una auditoría y las fuentes documentales consultadas.
-
-Todo queda guardado en el proyecto y puede revisarse, editarse y descargarse en Markdown.
-
----
-
-## 4. Arquitectura (70 s)
-
-La arquitectura tiene tres capas.
-
-La primera es el **frontend**, hecho en **Vue 3**, con **Tailwind** y componentes accesibles. Ahí están las pantallas de proyectos, los formularios y la vista del informe. La autenticación se resuelve con **Clerk**.
-
-La segunda es el **backend**, en **FastAPI**, que expone la API y guarda todo en **PostgreSQL**: usuarios, proyectos, respuestas de los formularios e informes.
-
-La tercera es la **capa de inteligencia artificial**. Usamos **LangGraph** para orquestar tres agentes y modelos de **Groq** para generar las respuestas. Y aquí está la pieza clave: un sistema **RAG**. Indexamos la guía metodológica de planes de desarrollo local con el modelo de embeddings **BGE-M3** y la almacenamos en **ChromaDB**. Así, cuando se genera el informe, el sistema recupera fragmentos reales del documento y se los entrega a los agentes como evidencia.
-
-En una frase: el frontend captura el territorio, el backend lo guarda y la capa de IA lo interpreta con evidencia.
+- Cuatro tipos de levantamiento: desarrollo humano, comunitario, económico y medio ambiente.
+- El resultado es un informe con diagnóstico, objetivos, actividades, cronograma, indicadores, riesgos, auditoría y fuentes.
+- Todo queda guardado en el proyecto y se puede editar y descargar.
 
 ---
 
-## 5. Cómo funciona (90 s)
+## 2. Diapositiva 2 · Arquitectura final (75 s)
 
-El flujo es en tres pasos.
+**Mensaje:** tres capas y una idea: el frontend captura el territorio, el backend lo guarda y la IA lo interpreta con evidencia.
 
-**Primero**, el usuario crea un proyecto y completa el levantamiento. Ese formulario se guarda como JSON en la base de datos.
+Qué decir:
 
-**Segundo**, al pulsar *Generar informe IA*, el backend construye una consulta con las respuestas del levantamiento, recupera los fragmentos más relevantes del documento y ejecuta tres agentes en cadena:
+> «La arquitectura tiene tres capas. El frontend está hecho en Vue 3 con Tailwind, componentes accesibles y Clerk para la autenticación. El backend es FastAPI y guarda todo en PostgreSQL: usuarios, proyectos, levantamientos e informes. Y la tercera capa es la inteligencia artificial: usamos LangGraph para orquestar tres agentes que se ejecutan en cadena y modelos de Groq para generar las respuestas.
+>
+> La pieza clave es el RAG. Indexamos la guía metodológica de planes de desarrollo local con el modelo de embeddings BGE-M3 y la almacenamos en ChromaDB. Cuando se genera el informe, el sistema recupera fragmentos reales del documento y se los entrega a los agentes como evidencia.»
 
-- el **Diagnosticador** identifica el problema principal, sus causas, necesidades, recursos y limitaciones;
-- el **Diseñador** construye el objetivo general, los objetivos específicos, las actividades con responsables y plazos, los indicadores y los riesgos;
-- y el **Auditor** revisa la coherencia del plan, señala problemas, supuestos no confirmados y recomendaciones.
+Puntos de apoyo:
 
-**Tercero**, todo se normaliza y se guarda como un único informe en PostgreSQL. En pantalla se ve el diagnóstico, el plan, la auditoría y las fuentes, con el documento, la página y la sección de cada fragmento. También se indica si una fuente fue citada por los agentes o solo consultada.
-
-Si falta información, el sistema lo dice con advertencias; no rellena huecos con inventos.
-
----
-
-## 6. Valor diferencial (40 s)
-
-Lo que diferencia a ComuniLab no es solo que use IA, sino **cómo** la usa.
-
-Primero, hay trazabilidad: podemos señalar de qué página del documento sale una afirmación metodológica. Segundo, hay auditoría: el propio sistema cuestiona el plan antes de entregarlo. Tercero, hay honestidad: cuando no hay datos o evidencia, se muestra una advertencia en lugar de una respuesta inventada.
-
-Eso convierte a la herramienta en un apoyo para el equipo técnico, no en una caja negra que decide por la comunidad.
+- Diagnosticador: problema principal, causas, necesidades, recursos y limitaciones.
+- Diseñador: objetivo general, objetivos específicos, actividades con responsables y plazos, indicadores y riesgos.
+- Auditor: revisa la coherencia, señala problemas, supuestos no confirmados y recomendaciones.
+- Trazabilidad: cada fuente muestra documento, página, sección y qué agente la citó.
 
 ---
 
-## 7. Cierre (30 s)
+## 3. Diapositiva 3 · Modelo de datos (45 s)
 
-En resumen: ComuniLab conecta el levantamiento comunitario, una metodología documentada y la inteligencia artificial, manteniendo siempre la trazabilidad y el criterio humano en la revisión.
+**Mensaje:** el expediente completo vive en cuatro tablas y dos documentos JSONB.
 
-El proyecto ya está funcionando: se puede crear un proyecto, completar el formulario, generar el informe con evidencia real y descargarlo. Muchas gracias. ¿Tienen alguna pregunta?
+Qué decir:
+
+> «El modelo de datos es deliberadamente pequeño: cuatro tablas. Usuarios, proyectos, respuestas de formularios e informes. Los levantamientos y los informes se guardan como JSONB, así el documento puede evolucionar sin una migración por cada campo. Cada usuario solo ve sus proyectos: todas las consultas filtran por propietario, y un proyecto ajeno responde 404 para no revelar que existe. Las pruebas corren sobre SQLite en memoria, así que no necesitamos PostgreSQL para validar el código.»
+
+Puntos de apoyo:
+
+- `users` → `projects` → `form_responses` y `reports`.
+- Sin cascada en la base: el borrado de hijos es explícito y transaccional.
+- Índices por clave primaria y `users.clerk_id`.
 
 ---
 
-## Anexo para preguntas
+## 4. Diapositiva 4 · Pruebas y entrega (60 s)
 
-- **¿Dónde se ejecuta la IA?** Los agentes usan Groq; los embeddings se calculan localmente con BGE-M3, y el índice vive en ChromaDB.
+**Mensaje:** no entregamos una caja negra: hay pruebas, integración continua y documentación.
+
+Qué decir:
+
+> «La calidad está cubierta con 54 pruebas automatizadas: 32 de backend con pytest y 22 de frontend con node:test. Se ejecutan en GitHub Actions en cada push y en cada pull request, junto con la compilación de producción del frontend. El trabajo se gestionó con 12 issues, 4 pull requests fusionados tras pasar la CI y dos hitos. La documentación incluye arquitectura, modelo de datos, estrategia de pruebas, changelog y este dossier en PDF. La versión 1.0.0 está etiquetada y publicada como release.»
+
+Puntos de apoyo:
+
+- 54 pruebas: integración de la API, aislamiento por usuario, normalización del informe, RAG y utilidades del frontend.
+- CI en verde sobre `main`.
+- Roadmap v1.1.0: ampliar el corpus, OAuth real, pruebas end-to-end y exportación PDF/DOCX.
+
+---
+
+## 5. Demo (75 s)
+
+### Cómo funciona el modo demostración
+
+- En `/login`, el botón **«Entrar en modo demostración»** inicia sesión sin Clerk ni backend.
+- Los datos viven en `sessionStorage`: proyectos de ejemplo, un levantamiento completo de San Miguel y un plan de trabajo ya generado.
+- Nada se envía a un servidor y todo se reinicia al cerrar la pestaña.
+- Si hay backend y sesión real, la misma interfaz crea proyectos y guarda formularios en PostgreSQL.
+
+### Guion de la demo (75 s)
+
+| Tiempo | Qué hacer | Qué destacar |
+| --- | --- | --- |
+| 0–10 s | Abrir la app y pulsar **Entrar en modo demostración** | La autenticación se resuelve con Clerk en producción |
+| 10–25 s | En **Proyectos**, señalar los cuatro proyectos y los filtros | Cada proyecto tiene su tipo de intervención |
+| 25–40 s | Abrir **Fortalecimiento del desarrollo comunitario de San Miguel** | El proyecto muestra su levantamiento completo |
+| 40–55 s | Abrir el **Plan de trabajo** | Diagnóstico, objetivos, cronograma de 6 meses, indicadores, riesgos y referencias |
+| 55–68 s | Descargar el plan en **Markdown** | El informe es un documento del proyecto, editable y reutilizable |
+| 68–75 s | Cerrar con una frase | «En un minuto pasamos del territorio al plan descargable» |
+
+**Consejo:** no generes un informe en vivo; tarda unos 40 segundos. Muestra uno ya generado y, si quieres, señala las fuentes con página y sección.
+
+**Frase de cierre:**
+
+> «ComuniLab conecta el levantamiento comunitario, una metodología documentada y la inteligencia artificial, manteniendo siempre la trazabilidad y el criterio humano en la revisión. Muchas gracias. ¿Tienen alguna pregunta?»
+
+---
+
+## 6. Reparto del tiempo
+
+| Bloque | Tiempo | Acumulado |
+| --- | --- | --- |
+| Diapositiva 1 · Portada | 30 s | 0:30 |
+| Diapositiva 2 · Arquitectura | 75 s | 1:45 |
+| Diapositiva 3 · Modelo de datos | 45 s | 2:30 |
+| Diapositiva 4 · Pruebas y entrega | 60 s | 3:30 |
+| Demo | 75 s | 4:45 |
+| Cierre y margen | 15 s | 5:00 |
+
+---
+
+## 7. Anexo para preguntas
+
+- **¿Dónde se ejecuta la IA?** Los agentes usan Groq; los embeddings se calculan localmente con BGE-M3 y el índice vive en ChromaDB.
 - **¿Qué pasa si el modelo falla?** El backend responde con un error controlado y el frontend muestra el mensaje; el informe anterior no se pierde.
 - **¿Se puede editar el informe?** Sí, el plan se puede ajustar y guardar; el informe es un documento del proyecto.
 - **¿Cómo se evita inventar datos?** El prompt obliga a usar solo el levantamiento y la evidencia, a citar fragmentos y a marcar lo que no está confirmado.
-- **¿Qué falta?** Probar Google OAuth con una cuenta real y ampliar el corpus documental.
-
-**Consejo para la demo:** no generes el informe en vivo si tienes poco tiempo (tarda unos 40 segundos). Muestra un informe ya generado y, si quieres, señala las fuentes con página y sección. La descarga en Markdown sí es instantánea.
+- **¿Qué falta?** Probar Google OAuth con una cuenta real, ampliar el corpus documental y añadir pruebas end-to-end.
+- **¿Por qué JSONB?** El informe evoluciona como documento; JSONB evita migraciones por cada campo y PostgreSQL permite consultarlo.
