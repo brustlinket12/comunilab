@@ -1,0 +1,11 @@
+# Dependencias mínimas para ejecutar la suite sin torch, chromadb ni PyMuPDF.
+# El RAG carga esas librerías de forma perezosa (app/ai/rag/__init__.py).
+fastapi>=0.115
+SQLAlchemy>=2.0
+python-dotenv>=1.0
+clerk-backend-api>=7.0
+langgraph>=1.0
+langchain-groq>=1.0
+langchain-core>=1.0
+httpx>=0.27
+pytest>=8.0
