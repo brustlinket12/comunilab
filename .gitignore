@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/.venv/
+backend/.coverage
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Artefactos generados
+backend/chroma_db/
+backend/methodology_integrated_local_development_plans_engl_fv.pdf
+stitch_comunilab_ui_screens.zip
+
+# Sistema y editores
+.DS_Store
+*.log
+.idea/
