@@ -1,0 +1,174 @@
+@import '@fontsource-variable/onest';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #121413;
+  --foreground: #f2efe9;
+  --card: #1a1d1b;
+  --card-foreground: #f2efe9;
+  --popover: #1e221f;
+  --popover-foreground: #f2efe9;
+  --primary: #fbbf24;
+  --primary-foreground: #141210;
+  --secondary: #222623;
+  --secondary-foreground: #f2efe9;
+  --muted: #222623;
+  --muted-foreground: #a3aba5;
+  --accent: #2a2f2b;
+  --accent-foreground: #f2efe9;
+  --destructive: #f87171;
+  --destructive-foreground: #2d1515;
+  --border: #2e3430;
+  --input: #2e3430;
+  --ring: #fbbf24;
+  --radius: 6px;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-canvas;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-canvas font-sans text-on-surface antialiased;
+    font-feature-settings: 'ss01' on, 'cv01' on;
+  }
+
+  ::selection {
+    background: #fbbf24;
+    color: #141210;
+  }
+
+  :focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply flex min-h-screen flex-col bg-canvas text-on-surface;
+  }
+
+  .topbar {
+    @apply sticky top-0 z-20 border-b border-outline bg-surface;
+  }
+
+  .topbar-inner {
+    @apply mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6;
+  }
+
+  .surface-panel {
+    @apply rounded-lg border border-outline bg-surface;
+  }
+
+  .eyebrow {
+    @apply font-mono text-label-sm uppercase tracking-wider;
+  }
+
+  .section-title {
+    @apply font-display text-title-md text-terracotta sm:text-headline-lg;
+  }
+
+  .field-label {
+    @apply font-body text-label-lg text-on-surface;
+  }
+
+  .field-control {
+    @apply min-h-[44px] w-full rounded-lg border border-outline bg-surface-low px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-variant transition-colors duration-state-change focus:border-terracotta focus:bg-surface focus:outline-none focus-visible:ring-1 focus-visible:ring-terracotta disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .field-textarea {
+    @apply field-control min-h-[76px] resize-y py-2.5;
+  }
+
+  .check-option {
+    @apply flex cursor-pointer items-center gap-2 rounded-lg border border-outline bg-surface-low p-2.5 transition-colors hover:border-terracotta;
+  }
+
+  .check-option:has(input:checked) {
+    @apply border-terracotta/70 bg-primary-container/40;
+  }
+
+  .pill {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-outline px-3.5 py-1.5 font-mono text-label-sm text-on-surface transition-colors;
+  }
+
+  .pill-active {
+    @apply border-on-surface bg-on-surface text-surface;
+  }
+
+  .meta-text {
+    @apply font-mono text-label-sm text-on-variant tabular-nums;
+  }
+
+  .confirm-panel {
+    @apply rounded-lg border border-outline bg-surface-low p-4;
+  }
+
+  .saved-banner {
+    @apply rounded-lg border border-outline bg-success-container p-4;
+  }
+
+  .form-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+  }
+
+  .stat-card {
+    @apply flex flex-col gap-1 rounded-lg border border-outline bg-surface-low p-4;
+  }
+
+  .quiet-link {
+    @apply inline-flex min-h-[40px] items-center justify-center rounded bg-transparent px-3 py-1.5 font-body text-label-lg text-on-variant transition-colors hover:bg-surface-container hover:text-on-surface;
+  }
+}
+
+/* En pantallas muy angostas se conserva el símbolo de marca sin el wordmark. */
+@media (max-width: 380px) {
+  .topbar .brand-wordmark {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Superficies y animaciones de los componentes reka-ui (shadcn-vue) */
+[data-reka-popper-content-wrapper] {
+  z-index: 60 !important;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #2e3430;
+  border-radius: 999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
