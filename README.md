@@ -210,6 +210,7 @@ La estrategia, el inventario de pruebas y las brechas conocidas están en
 | [Issues](docs/ISSUES.md) | Catálogo de incidencias y tareas del repositorio |
 | [PRs y commits](docs/PRS_Y_COMMITS.md) | Historial de cambios revisable |
 | [Changelog](CHANGELOG.md) | Cambios por versión |
+| [Presentación de 4 diapositivas](docs/pdf/ComuniLab-Presentacion-4-Diapositivas.pdf) | Resumen visual para exponer el proyecto |
 | [Dossier PDF](docs/pdf/ComuniLab-Dossier.pdf) | Toda la documentación en un solo PDF |
 
 ## Roadmap
